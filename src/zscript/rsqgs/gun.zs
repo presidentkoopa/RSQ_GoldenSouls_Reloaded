@@ -1389,7 +1389,7 @@ class RSQGS_Gun : Weapon abstract
 		if (w.rAlt == ALT_BOTH)
 		{
 			if (w.PointedDown(PlayerPawn(self))) { w.QuickReload(PlayerPawn(self)); w.needRelease = true; return ResolveState("AltHeld"); }
-			if (!w.CanShoot()) return ResolveState(w.needRelease ? "ReadyLoop" : "Dry");
+			if (!w.CanShoot()) { if (w.needRelease) return ResolveState("ReadyLoop"); return ResolveState("Dry"); }
 			w.both = w.magRounds >= 2;	// one shell left: that one, as Golden Souls' AltFire goes to Fire
 			return ResolveState("Shoot");
 		}

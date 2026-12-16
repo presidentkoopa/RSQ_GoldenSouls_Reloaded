@@ -2,3 +2,5 @@ ref/
 out/
 __pycache__/
 *.blend1
+pk3/
+tree/
