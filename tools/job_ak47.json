@@ -1,0 +1,26 @@
+{
+ "src": "ref/ak/source/ak47-animated.fbx",
+ "out_dir": "meshes/ak47",
+ "name": "ak47",
+ "length_cm": 87,
+ "forward": [
+  0,
+  1,
+  0
+ ],
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "split_bones": true,
+ "skin_file": "ref/ak/textures/ak47_BaseColor.tga.png",
+ "parts": {
+  "body": "Bone",
+  "magazine": "Bone\\.001",
+  "magazine_spare": "Bone\\.002",
+  "bolt": "Bone\\.003",
+  "round_a": "Bone\\.004",
+  "round_b": "Bone\\.005"
+ }
+}

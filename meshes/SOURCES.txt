@@ -1,0 +1,14 @@
+Golden Souls 1 VR set: where each gun mesh comes from (2026-12-16)
+
+Fist          BD22 VR Reloaded fist (already in the series)
+Revolver      Vanilla+ revolver (already in the series)
+Over and Under  "Double Barrel Coachgun" by Pippa, Sketchfab. Licence: not stated in the file. -> meshes/overunder
+Auto Shotgun  BD22 VR Reloaded Assault Shotgun, to be reskinned without the camo
+AK47          ak47-animated.fbx, sent by the owner. Author and licence: not stated in the file. -> meshes/ak47
+Cannon        pirate-doom-vr by Ermac (MIT), 3D models by William Riel. -> meshes/cannon
+Spike Gun     "Silent Nail Gun" by kutejnikov, Sketchfab, CC-BY 4.0
+              https://sketchfab.com/3d-models/silent-nail-gun-92469b95a180407e87d2eb7dbc12c6f1 -> meshes/spikegun
+RailBow       BD22 VR Reloaded sniper rifle (already in the series)
+
+Converted with tools/to_md3.py from the job files in tools/. 1 unit = 1 cm, +x = muzzle, +y = gun's left, +z = up.
+Lengths used: Over and Under 96 cm, AK47 87 cm, Spike Gun 49 cm. Textures cut to 1024 px.

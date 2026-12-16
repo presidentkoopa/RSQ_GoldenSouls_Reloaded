@@ -1,0 +1,18 @@
+{
+ "src": "ref/coach/source/Coachgun.fbx",
+ "out_dir": "meshes/overunder",
+ "name": "overunder",
+ "length_cm": 96,
+ "forward": [
+  1,
+  0,
+  0
+ ],
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "tex_dir": "ref/coach/textures",
+ "keep": "[A-Za-z_]+[12]?"
+}

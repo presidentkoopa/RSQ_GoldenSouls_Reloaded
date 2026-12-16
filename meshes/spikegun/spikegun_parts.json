@@ -1,0 +1,210 @@
+{
+ "job": {
+  "src": "/mnt/user-data/uploads/bd8e7d17-silent_nail_gun.glb",
+  "out_dir": "/home/claude/gs_work/meshes/spikegun",
+  "name": "spikegun",
+  "length_cm": 49,
+  "forward": [
+   -1,
+   0,
+   0
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "parts": {
+   "magazine": "Object_16",
+   "suppressor": "Object_4",
+   "trigger": "Object_14",
+   "frame": "Object_12",
+   "receiver": "Object_8",
+   "selector": "Object_10",
+   "top_cover": "Object_6",
+   "nail_a": "Object_18",
+   "nail_b": "Object_22",
+   "strip_a": "Object_20",
+   "strip_b": "Object_24"
+  }
+ },
+ "scale": 0.9997021141953696,
+ "surfaces": [
+  {
+   "surface": "frame",
+   "skin": "image_0.png",
+   "tris": 1299,
+   "verts": 1093,
+   "min": [
+    1.1,
+    -2.0,
+    0.0
+   ],
+   "max": [
+    29.8,
+    2.0,
+    19.8
+   ]
+  },
+  {
+   "surface": "magazine",
+   "skin": "image_3.png",
+   "tris": 1160,
+   "verts": 1053,
+   "min": [
+    4.4,
+    -1.7,
+    19.2
+   ],
+   "max": [
+    16.5,
+    1.7,
+    31.8
+   ]
+  },
+  {
+   "surface": "nail_a",
+   "skin": "image_3.png",
+   "tris": 92,
+   "verts": 82,
+   "min": [
+    4.7,
+    -1.2,
+    19.3
+   ],
+   "max": [
+    9.9,
+    0.6,
+    21.0
+   ]
+  },
+  {
+   "surface": "nail_b",
+   "skin": "image_0.png",
+   "tris": 92,
+   "verts": 80,
+   "min": [
+    4.7,
+    -0.6,
+    20.9
+   ],
+   "max": [
+    9.9,
+    1.1,
+    22.6
+   ]
+  },
+  {
+   "surface": "receiver",
+   "skin": "image_0.png",
+   "tris": 1528,
+   "verts": 1263,
+   "min": [
+    0.0,
+    -2.4,
+    16.3
+   ],
+   "max": [
+    26.2,
+    2.4,
+    20.4
+   ]
+  },
+  {
+   "surface": "selector",
+   "skin": "image_0.png",
+   "tris": 460,
+   "verts": 516,
+   "min": [
+    5.8,
+    -3.7,
+    13.8
+   ],
+   "max": [
+    14.1,
+    3.7,
+    16.1
+   ]
+  },
+  {
+   "surface": "strip_a",
+   "skin": "image_3.png",
+   "tris": 166,
+   "verts": 113,
+   "min": [
+    7.0,
+    -0.8,
+    19.7
+   ],
+   "max": [
+    14.6,
+    0.2,
+    20.7
+   ]
+  },
+  {
+   "surface": "strip_b",
+   "skin": "image_3.png",
+   "tris": 166,
+   "verts": 116,
+   "min": [
+    7.0,
+    -0.2,
+    21.3
+   ],
+   "max": [
+    14.6,
+    0.8,
+    22.3
+   ]
+  },
+  {
+   "surface": "suppressor",
+   "skin": "image_0.png",
+   "tris": 528,
+   "verts": 586,
+   "min": [
+    27.2,
+    -2.0,
+    15.8
+   ],
+   "max": [
+    49.0,
+    2.0,
+    19.7
+   ]
+  },
+  {
+   "surface": "top_cover",
+   "skin": "image_0.png",
+   "tris": 96,
+   "verts": 132,
+   "min": [
+    4.1,
+    -1.5,
+    18.6
+   ],
+   "max": [
+    15.2,
+    1.5,
+    20.4
+   ]
+  },
+  {
+   "surface": "trigger",
+   "skin": "image_0.png",
+   "tris": 188,
+   "verts": 148,
+   "min": [
+    17.2,
+    -0.5,
+    10.7
+   ],
+   "max": [
+    21.6,
+    0.5,
+    14.7
+   ]
+  }
+ ]
+}

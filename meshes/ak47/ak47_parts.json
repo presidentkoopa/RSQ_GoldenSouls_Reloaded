@@ -1,0 +1,127 @@
+{
+ "job": {
+  "src": "/home/claude/gs_work/ref/ak/source/ak47-animated.fbx",
+  "out_dir": "/home/claude/gs_work/meshes/ak47",
+  "name": "ak47",
+  "length_cm": 87,
+  "forward": [
+   0,
+   1,
+   0
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "split_bones": true,
+  "skin_file": "/home/claude/gs_work/ref/ak/textures/ak47_BaseColor.tga.png",
+  "parts": {
+   "body": "Bone",
+   "magazine": "Bone\\.001",
+   "magazine_spare": "Bone\\.002",
+   "bolt": "Bone\\.003",
+   "round_a": "Bone\\.004",
+   "round_b": "Bone\\.005"
+  }
+ },
+ "scale": 9.272716073250566,
+ "surfaces": [
+  {
+   "surface": "body",
+   "skin": "ak47.png",
+   "tris": 2110,
+   "verts": 2368,
+   "min": [
+    0.0,
+    -5.4,
+    7.3
+   ],
+   "max": [
+    87.0,
+    -0.7,
+    25.5
+   ]
+  },
+  {
+   "surface": "bolt",
+   "skin": "ak47.png",
+   "tris": 166,
+   "verts": 226,
+   "min": [
+    35.5,
+    -7.3,
+    21.1
+   ],
+   "max": [
+    45.8,
+    -3.4,
+    23.4
+   ]
+  },
+  {
+   "surface": "magazine",
+   "skin": "ak47.png",
+   "tris": 204,
+   "verts": 266,
+   "min": [
+    36.9,
+    -4.2,
+    0.0
+   ],
+   "max": [
+    50.8,
+    -1.9,
+    20.0
+   ]
+  },
+  {
+   "surface": "magazine_spare",
+   "skin": "ak47.png",
+   "tris": 204,
+   "verts": 266,
+   "min": [
+    36.9,
+    4.9,
+    0.0
+   ],
+   "max": [
+    50.8,
+    7.3,
+    20.0
+   ]
+  },
+  {
+   "surface": "round_a",
+   "skin": "ak47.png",
+   "tris": 382,
+   "verts": 372,
+   "min": [
+    37.2,
+    -3.6,
+    30.4
+   ],
+   "max": [
+    44.0,
+    -2.5,
+    31.5
+   ]
+  },
+  {
+   "surface": "round_b",
+   "skin": "ak47.png",
+   "tris": 286,
+   "verts": 272,
+   "min": [
+    37.2,
+    -3.6,
+    33.7
+   ],
+   "max": [
+    42.5,
+    -2.5,
+    34.8
+   ]
+  }
+ ]
+}

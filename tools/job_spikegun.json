@@ -1,0 +1,29 @@
+{
+ "src": "ref/silent_nail_gun.glb",
+ "out_dir": "meshes/spikegun",
+ "name": "spikegun",
+ "length_cm": 49,
+ "forward": [
+  -1,
+  0,
+  0
+ ],
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "parts": {
+  "magazine": "Object_16",
+  "suppressor": "Object_4",
+  "trigger": "Object_14",
+  "frame": "Object_12",
+  "receiver": "Object_8",
+  "selector": "Object_10",
+  "top_cover": "Object_6",
+  "nail_a": "Object_18",
+  "nail_b": "Object_22",
+  "strip_a": "Object_20",
+  "strip_b": "Object_24"
+ }
+}
