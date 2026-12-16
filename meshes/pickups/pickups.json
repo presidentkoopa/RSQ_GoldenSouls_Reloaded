@@ -1,0 +1,213 @@
+[
+ {
+  "name": "revolver",
+  "size": [
+   48,
+   6,
+   24
+  ],
+  "scale": 0.246,
+  "cm": 30.0,
+  "round": 0.7,
+  "source": "mesh:revolver",
+  "gun": "revolver"
+ },
+ {
+  "name": "overunder",
+  "size": [
+   72,
+   6,
+   13
+  ],
+  "scale": 0.525,
+  "cm": 96.0,
+  "round": 0.7,
+  "source": "sprites/ouwsa0.png",
+  "gun": "overunder"
+ },
+ {
+  "name": "ak47",
+  "size": [
+   61,
+   6,
+   16
+  ],
+  "scale": 0.562,
+  "cm": 87.0,
+  "round": 0.7,
+  "source": "sprites/ak4ia0.png",
+  "gun": "ak47"
+ },
+ {
+  "name": "autoshotgun",
+  "size": [
+   58,
+   5,
+   12
+  ],
+  "scale": 0.635,
+  "cm": 93.5,
+  "round": 0.7,
+  "source": "sprites/ashwa0.png",
+  "gun": "autoshotgun"
+ },
+ {
+  "name": "cannon",
+  "size": [
+   44,
+   13,
+   14
+  ],
+  "scale": 0.716,
+  "cm": 80.0,
+  "round": 1.0,
+  "source": "sprites/cnwda0.png",
+  "gun": "cannon"
+ },
+ {
+  "name": "spikegun",
+  "size": [
+   57,
+   8,
+   15
+  ],
+  "scale": 0.338,
+  "cm": 49.0,
+  "round": 0.7,
+  "source": "sprites/nagwa0.png",
+  "gun": "spikegun"
+ },
+ {
+  "name": "railbow",
+  "size": [
+   40,
+   3,
+   16
+  ],
+  "scale": 1.033,
+  "cm": 105.0,
+  "round": 0.35,
+  "source": "sprites/rbgwa0.png",
+  "gun": "railbow"
+ },
+ {
+  "name": "rev_ammo",
+  "size": [
+   15,
+   9,
+   9
+  ],
+  "scale": 0.184,
+  "cm": 7.0,
+  "round": 1.0,
+  "source": "sprites/weapons/revolver/CLAMA0.png",
+  "actor": "Rev_Ammo",
+  "spr": "CLAM",
+  "fr": "A"
+ },
+ {
+  "name": "shells",
+  "size": [
+   15,
+   3,
+   8
+  ],
+  "scale": 0.236,
+  "cm": 9.0,
+  "round": 1.0,
+  "source": "sprites/item/ammo/SHE2A0.png",
+  "actor": "ShotgunShells",
+  "spr": "SHE2",
+  "fr": "A"
+ },
+ {
+  "name": "shellbox",
+  "size": [
+   21,
+   13,
+   13
+  ],
+  "scale": 0.244,
+  "cm": 13.0,
+  "round": 1.0,
+  "source": "sprites/item/ammo/SBO2A0.png",
+  "actor": "ShotgunShellBox",
+  "spr": "SBO2",
+  "fr": "A"
+ },
+ {
+  "name": "ak_mag",
+  "size": [
+   18,
+   7,
+   14
+  ],
+  "scale": 0.35,
+  "cm": 16.0,
+  "round": 0.8,
+  "source": "sprites/weapons/ak47/AKAMA0.png",
+  "actor": "Ak_Mag",
+  "spr": "AKAM",
+  "fr": "A"
+ },
+ {
+  "name": "spikes",
+  "size": [
+   36,
+   15,
+   15
+  ],
+  "scale": 0.175,
+  "cm": 16.0,
+  "round": 1.0,
+  "source": "sprites/item/ammo/nagwb0.png",
+  "actor": "Spikeammo",
+  "spr": "NAGW",
+  "fr": "B"
+ },
+ {
+  "name": "rainbow",
+  "size": [
+   12,
+   11,
+   23
+  ],
+  "scale": 0.274,
+  "cm": 16.0,
+  "round": 1.0,
+  "source": "sprites/rblea0.png",
+  "actor": "RainbowAmmo",
+  "spr": "RBLE",
+  "fr": "A"
+ },
+ {
+  "name": "cannonball",
+  "size": [
+   24,
+   23,
+   24
+  ],
+  "scale": 0.197,
+  "cm": 12.0,
+  "round": 1.0,
+  "source": "sprites/item/ammo/CBAMB0.png",
+  "actor": "CannonballAmmo",
+  "spr": "CBAM",
+  "fr": "B"
+ },
+ {
+  "name": "cannonbox",
+  "size": [
+   54,
+   29,
+   30
+  ],
+  "scale": 0.219,
+  "cm": 30.0,
+  "round": 1.0,
+  "source": "sprites/item/ammo/CBAMA0.png",
+  "actor": "CannonballBox",
+  "spr": "CBAM",
+  "fr": "A"
+ }
+]
