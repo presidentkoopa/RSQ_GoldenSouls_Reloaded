@@ -63,3 +63,7 @@ Bullet Speed rows present; sound audit clean. No change needed beyond the shared
 
 RSQ Wheel (owner, 2026-12-17: every weapon on the Wheel): each class names the parent's own pickup art as Inventory.Icon (our
 weapons spawn on TNT1 and draw their model at run time, so the Wheel had no card art); the Pitchfork its first-person sprite.
+
+Rig status (2026-12-17, owner: no more rig launches without his permission): the shared-code changes of this pass (hooks,
+bursts, melee path, wind-up options, shot counter, Icon lines) are not yet run on the rig for Golden Souls (its batched run was
+stopped by the owner's order); builds and audits are clean.
