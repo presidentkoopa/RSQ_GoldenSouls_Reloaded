@@ -1545,7 +1545,9 @@ class RSQGS_Gun : Weapon abstract
 		Goto ReadyLoop;
 	Dry:
 		#### # 8 A_RSQGSDry;
-		Goto ReadyLoop;
+		// one click a pull: it waits for the trigger to let go
+		#### # 1 A_JumpIf(!(player.cmd.buttons & (invoker.bOffhandWeapon ? (BT_OFFHANDATTACK | BT_OFFHANDALTATTACK) : (BT_ATTACK | BT_ALTATTACK))), "ReadyLoop");
+		Wait;
 	AltFire:
 		#### # 0 A_RSQGSAlt;
 		Goto ReadyLoop;
