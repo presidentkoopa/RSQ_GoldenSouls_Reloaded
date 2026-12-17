@@ -76,6 +76,60 @@ class SpritePaint:
         return self.pal.to(tuple(min(255, int(v * k)) for v in c))
 
 
+def _dense(forge, grid, name, palette, paint, q):
+    """Fine cubes (q under 1.5 mm): the inside is filled in dense arrays and every full 4 x 4 x 4 block of one colour and
+    part goes in as one whole cube before anything is handed to forge, so tens of millions of inside cubes cost nothing."""
+    keys = np.array(list(grid.keys())); lo = keys.min(0); hi = keys.max(0)
+    # dimensions rounded up to whole main cubes, aligned so blocks match forge's main cells
+    lo = (lo // 4) * 4; hi = ((hi // 4) + 1) * 4 - 1; X, Y, Z = hi - lo + 1
+    cols = {}; parts = {}
+    ci = np.zeros((X, Y, Z), np.int32); pi = np.zeros((X, Y, Z), np.int16)
+    for (x, y, z), (c, part) in grid.items():
+        k = tuple(int(v) for v in c)
+        ci[x - lo[0], y - lo[1], z - lo[2]] = cols.setdefault(k, len(cols) + 1)
+        pi[x - lo[0], y - lo[1], z - lo[2]] = parts.setdefault(part, len(parts) + 1)
+    solid = ci > 0
+    # inside: between the first and last outside cube of each row across (y); it takes the nearest outside cube's colour
+    first = np.where(solid.any(1), solid.argmax(1), Y); last = np.where(solid.any(1), Y - 1 - solid[:, ::-1, :].argmax(1), -1)
+    yy = np.arange(Y, dtype=np.int32)[None, :, None]
+    inside = (yy >= first[:, None, :]) & (yy <= last[:, None, :]) & ~solid
+    del first, last
+    fwd = np.maximum.accumulate(np.where(solid, yy, np.int32(0)).astype(np.int32), 1)
+    # one x slab at a time, so the gathers stay small
+    for x0 in range(0, X, 64):
+        sl = slice(x0, min(X, x0 + 64)); ins = inside[sl]
+        gx = np.arange(sl.start, sl.stop)[:, None, None]; gz = np.arange(Z)[None, None, :]
+        ci[sl] = np.where(ins, ci[gx, fwd[sl], gz], ci[sl]); pi[sl] = np.where(ins, pi[gx, fwd[sl], gz], pi[sl])
+    del fwd, inside
+    rcol = {v: k for k, v in cols.items()}; rpart = {v: k for k, v in parts.items()}
+    if paint:
+        xs_, zs_ = np.nonzero(solid.any(1)); gbox = (xs_.min(), xs_.max(), zs_.min(), zs_.max())
+        mean_lum = float(np.mean([0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] for c in cols]))
+    m = forge.Model('mesh_' + name)
+    B = ci.reshape(X // 4, 4, Y // 4, 4, Z // 4, 4).transpose(0, 2, 4, 1, 3, 5).reshape(X // 4, Y // 4, Z // 4, 64)
+    P = pi.reshape(X // 4, 4, Y // 4, 4, Z // 4, 4).transpose(0, 2, 4, 1, 3, 5).reshape(X // 4, Y // 4, Z // 4, 64)
+    full = (B.min(3) == B.max(3)) & (B[..., 0] > 0) & (P.min(3) == P.max(3))
+    def colour(c, x, z):
+        if paint: return paint.colour(x, z, gbox, c, mean_lum)
+        return palette.to(c) if palette else c
+    whole = 0
+    for bx, by, bz in zip(*np.nonzero(full)):
+        c = rcol[int(B[bx, by, bz, 0])]
+        cell = (int(bx + lo[0] // 4), int(by + lo[1] // 4), int(bz + lo[2] // 4))
+        m.full[cell] = [colour(c, bx * 4, bz * 4), 1, rpart[int(P[bx, by, bz, 0])]]; whole += 1
+    part_cells = np.nonzero((B > 0).any(3) & ~full)
+    fine = 0
+    for bx, by, bz in zip(*part_cells):
+        for i in range(64):
+            v = int(B[bx, by, bz, i])
+            if not v: continue
+            a, b, e = i // 16, (i // 4) % 4, i % 4
+            qx, qy, qz = int(bx * 4 + a + lo[0]), int(by * 4 + b + lo[1]), int(bz * 4 + e + lo[2])
+            m.put_q(qx, qy, qz, colour(rcol[v], bx * 4 + a, bz * 4 + e), cid=1, part=rpart[int(P[bx, by, bz, i])]); fine += 1
+    m.notes.append('%s: dense at %.2f mm, %d whole cubes, %d quarter cubes' % (name, q * 1000, whole, fine))
+    return m
+
+
 def model(forge, join_blocks, objdir, name, palette=None, q=Q, paint=None):
     """forge.Model of the parts in objdir (every <part>.obj but the _h / _w hold and world copies). palette: snap the
     texture's colours to it; paint: a SpritePaint that colours from the sprite instead."""
@@ -99,6 +153,7 @@ def model(forge, join_blocks, objdir, name, palette=None, q=Q, paint=None):
             us = (np.mod(uvs[:, 0], 1.0) * W).astype(int) % W; vs = ((1.0 - np.mod(uvs[:, 1], 1.0)) * H).astype(int) % H
             for (x, y, z), u, v in zip(map(tuple, cells), us, vs):
                 if (x, y, z) not in grid: grid[(x, y, z)] = (px[int(u), int(v)], part)
+    if q < 0.0015: return _dense(forge, grid, name, palette, paint, q)
     rows = {}
     for (x, y, z) in grid: rows.setdefault((x, z), []).append(y)
     filled = dict(grid)

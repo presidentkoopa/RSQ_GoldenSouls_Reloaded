@@ -26,7 +26,7 @@ TIMES = 4		# Scale2x passes: each sprite pixel is 16 quarter cubes across (4 mai
 K = 2 ** (TIMES - 2)	# main cubes per sprite pixel
 
 GUNS = {
- 'ak47':        dict(obj=True, sprite='ak4ia0.png', round=0.55, parts={'mag': (26, 35, 6, 15), 'bolt': (31, 34, 2, 3)}, rounds={'mag': 0.5}, grip=(20.5, 9.0)),
+ 'ak47':        dict(obj=True, q=0.0005, sprite='ak4ia0.png', round=0.55, parts={'mag': (26, 35, 6, 15), 'bolt': (31, 34, 2, 3)}, rounds={'mag': 0.5}, grip=(20.5, 9.0)),
  'overunder':   dict(obj=True, sprite='ouwsa0.png', round=0.5, parts={'barrels': (38, 71, 1, 6)}, rounds={'barrels': 0.9}, grip=(21.0, 7.5), shells=True),
  'autoshotgun': dict(obj=True, paint=True, sprite='ashwa0.png', round=0.55, parts={'mag': (25, 30, 5, 10), 'bolt': (27, 30, 2, 3)}, rounds={'mag': 0.6}, grip=(21.5, 6.5),
                      paint_px=[((25, 30, 5, 10), (54, 54, 60)), ((25, 30, 10, 10), (34, 34, 38))]),
@@ -134,7 +134,7 @@ def main():
             if g.get('paint'):		# the model's texture is one colour all over: colour from the sprite, shaded by the texture
                 m = meshcube.model(forge, forge_sprite.join_blocks, os.path.join(REPO, 'out', 'tree', 'models', 'rsqgs', key), key, paint=meshcube.SpritePaint(painted_sprite(key, g)))
             else:
-                m = meshcube.model(forge, forge_sprite.join_blocks, os.path.join(REPO, 'out', 'tree', 'models', 'rsqgs', key), key, meshcube.Palette(meshcube.sprite_colours(src)))
+                m = meshcube.model(forge, forge_sprite.join_blocks, os.path.join(REPO, 'out', 'tree', 'models', 'rsqgs', key), key, meshcube.Palette(meshcube.sprite_colours(src)), q=g.get('q', meshcube.Q))
             m.gs_px = lambda a, b: (0.0, 0.0, 0.0); g['grip'] = (0, 0)	# the grip is the model's origin
         else:
             m = sprite_model(key, g)
