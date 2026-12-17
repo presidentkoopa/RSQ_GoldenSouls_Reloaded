@@ -45,3 +45,6 @@ full by hand in both hands in the cube look. The robot now waits for its hand to
 the rig's software renderer runs several tics a frame and a fixed wait read the hand before it had moved.
 
 Gun Look default is Cube (owner, 2026-12-16), Cube listed first in the menu. Next (owner): FX Lab: Guns looks on the cube guns (see Bloom HANDOFF).
+
+Rig robot, cube look, both hands (2026-12-16, robot_*_c2): every hand reload passes, 29 of 30 test shots fired (the last, a Tommy
+Gun loaded and chambered, never saw its trigger press: the rig's slow software GL; the test shot now holds 20 tics).
