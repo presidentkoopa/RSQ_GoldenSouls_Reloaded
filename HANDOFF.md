@@ -56,3 +56,7 @@ meshcube._dense fills and joins in arrays): 12.1 million quarter cubes, 179426 f
 Actions and menus (2026-12-17): Auto Slide Release is off by default (series standard): after a dry reload the off hand pulls
 the charging handle, slide or bolt; the rig robot racks every such gun in both hands and it chambers and fires. The Test and
 Debug page now shows its tooltips (it lacked the tooltip menu class).
+
+Agent C pass (2026-12-17): per-gun check against the real or parent gun: Revolver and Over and Under break open, AK47 does not lock
+back (as a real AK), Auto Shotgun locks back, RailBow keeps its 8-tic charge and charge sound; True Bullets, Ballistics and True
+Bullet Speed rows present; sound audit clean. No change needed beyond the shared gun code (identical to Blood's and Bloom's).

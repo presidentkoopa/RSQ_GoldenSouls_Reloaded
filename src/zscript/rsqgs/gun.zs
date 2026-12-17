@@ -1110,6 +1110,8 @@ class RSQGS_Gun : Weapon abstract
 	int rMeleeShots; bool rMeleePunch;
 	double rMeleeAng[4], rMeleeRange[4]; int rMeleeN[4], rMeleeDmg[4], rMeleeFlags[4];
 	int shotsFired;		// every shot this gun has fired (the rig's check)
+	bool rPreRefire;	// the wind-up does not wait for the trigger to be let go: held, it winds up and fires again (Blood's Pitchfork)
+	bool rPreOnce;		// the wind-up only at the start of a pull, then it streams (Blood's Life Leech)
 	int rSoundEvery;		// the fire sound once at the start of a stream, then every this many shots (Blood's Spray Can: 20)
 	bool rStopOnRelease;	// the fire sound is cut when firing ends (the Spray Can's A_StopSound)
 	int streamShots;
@@ -1481,10 +1483,10 @@ class RSQGS_Gun : Weapon abstract
 		}
 		if (invoker.CanShoot())
 		{
-			if (invoker.rPreTics > 0)
+			if (invoker.rPreTics > 0 && !(invoker.rPreOnce && invoker.firing))
 			{
 				if (invoker.sPre) A_StartSound(invoker.sPre, CHAN_AUTO);
-				invoker.needRelease = true;
+				if (!invoker.rPreRefire) invoker.needRelease = true;
 				return ResolveState("Charge");
 			}
 			return ResolveState("Shoot");
