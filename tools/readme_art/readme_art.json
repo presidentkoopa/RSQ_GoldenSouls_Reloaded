@@ -1,0 +1,5 @@
+{"title": "GOLDEN SOULS VR", "title_ramp": "gold", "head_ramp": "amber",
+ "heads": {"install": "INSTALL", "the-guns": "THE GUNS", "reloading": "RELOADING", "gun-look": "GUN LOOK",
+           "with-the-series": "WITH THE SERIES", "options": "OPTIONS", "progress": "PROGRESS", "credits": "CREDITS"},
+ "rule_lo": [40, 32, 10], "rule_hi": [255, 205, 60],
+ "guns": ["revolver", "overunder", "autoshotgun", "ak47", "cannon", "spikegun", "railbow"]}
