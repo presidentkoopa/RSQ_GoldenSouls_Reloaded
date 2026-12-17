@@ -16,9 +16,11 @@ Rig runs never load RSQ Controls (owner, 2026-12-16): its first-start questions 
 
 Licences still open: the coach gun (Pippa) and the AK47 model carry none in their files (meshes/SOURCES.txt).
 
-Cube guns at maximum detail (owner, 2026-12-16: no face budget): 4 Scale2x passes (16 quarter cubes a sprite pixel), every
-colour kept. Faces: AK 86307, Spike Gun 76768, Cannon 62908, RailBow 55746, Auto Shotgun 54722, Over and Under 52163,
-Revolver 17531 (its forge study, every colour).
+Cube guns at maximum detail (owner, 2026-12-16: no face budget). Real-world guns from real references in Golden Souls' style
+(owner): AK47, Over and Under and Revolver are our own models sampled into 2 mm cubes, each colour snapped to the nearest of
+Golden Souls' own colours for the gun (its sprite; the Revolver, which has none, the revolver study's); the Auto Shotgun's
+model is one colour all over, so it is painted from Golden Souls' sprite and shaded by the model (meshcube.SpritePaint).
+Cannon, Spike Gun, RailBow: the sprites, 4 Scale2x passes, every colour. tools/cube_guns.py, tools/lib/meshcube.py.
 
 Batched rig test (2026-12-16, two launches: vr_control_scheme 0 and 10, RSQ Grenade, no RSQ Controls, god mode;
 logs /tmp/gsrun/runs/gs_batch_right.log, gs_batch_left.log): with rsr_reload 0 the Reload button reloads each

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""cube_guns.py: the Golden Souls guns as cube models, made from the game's own pickup sprites with Voxel CubeKit's
+"""cube_guns.py: the Golden Souls guns as cube models. The real-world guns (AK47, Over and Under, Auto Shotgun, Revolver;
+obj=True) are our own model of the gun sampled into 2 mm cubes in Golden Souls' colours for it (tools/lib/meshcube.py,
+owner 2026-12-16); the rest are made from the game's own pickup sprites with Voxel CubeKit's
 forge_sprite (the sprite-to-cube-model skill), written as MD3s in meshes/cube/ for the cube look (build.py --look cube).
 
 Each row: the pickup sprite, part rectangles painted over it (sprite pixels, x0 x1 y0 y1 inclusive, y down), the depth
@@ -15,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 CK = os.environ.get('CUBEKIT', os.path.join(os.path.dirname(REPO), 'blender-cubekit'))
 sys.path[:0] = [CK, os.path.join(REPO, 'forge'), '/home/claude/presidentkoopa/rsq_brutaldoom_reloaded/tools/rsm_nades']
 import forge, forge_sprite, md3io
+sys.path.insert(0, os.path.join(HERE, 'lib')); import meshcube
 forge.NOISE = 0.0		# no per-cube colour noise: flat faces of one colour join, so far fewer faces and colours
 SPR = os.environ.get('GS1_SPRITES', '/mnt/user-data/uploads/GOLDENSOULS/00_SMD2_A1_GoldenSouls1_Full_1.4/sprites')
 OUT = os.path.join(REPO, 'meshes', 'cube')
@@ -23,10 +26,10 @@ TIMES = 4		# Scale2x passes: each sprite pixel is 16 quarter cubes across (4 mai
 K = 2 ** (TIMES - 2)	# main cubes per sprite pixel
 
 GUNS = {
- 'ak47':        dict(sprite='ak4ia0.png', round=0.55, parts={'mag': (26, 35, 6, 15), 'bolt': (31, 34, 2, 3)}, rounds={'mag': 0.5}, grip=(20.5, 9.0)),
- 'overunder':   dict(sprite='ouwsa0.png', round=0.5, parts={'barrels': (38, 71, 1, 6)}, rounds={'barrels': 0.9}, grip=(21.0, 7.5), shells=True),
- 'autoshotgun': dict(sprite='ashwa0.png', round=0.55, parts={'mag': (25, 30, 5, 10), 'bolt': (27, 30, 2, 3)}, rounds={'mag': 0.6}, grip=(21.5, 6.5),
-                     paint=[((25, 30, 5, 10), (54, 54, 60)), ((25, 30, 10, 10), (34, 34, 38))]),
+ 'ak47':        dict(obj=True, sprite='ak4ia0.png', round=0.55, parts={'mag': (26, 35, 6, 15), 'bolt': (31, 34, 2, 3)}, rounds={'mag': 0.5}, grip=(20.5, 9.0)),
+ 'overunder':   dict(obj=True, sprite='ouwsa0.png', round=0.5, parts={'barrels': (38, 71, 1, 6)}, rounds={'barrels': 0.9}, grip=(21.0, 7.5), shells=True),
+ 'autoshotgun': dict(obj=True, paint=True, sprite='ashwa0.png', round=0.55, parts={'mag': (25, 30, 5, 10), 'bolt': (27, 30, 2, 3)}, rounds={'mag': 0.6}, grip=(21.5, 6.5),
+                     paint_px=[((25, 30, 5, 10), (54, 54, 60)), ((25, 30, 10, 10), (34, 34, 38))]),
  'cannon':      dict(sprite='cnwda0.png', round=1.0, parts={}, grip=(17.5, 12.5)),
  'spikegun':    dict(sprite='nagwa0.png', round=0.55, parts={}, grip=(5.5, 9.0)),
  'railbow':     dict(sprite='rbgwa0.png', round=0.55, parts={}, grip=(12.5, 8.0), scope=True),
@@ -34,9 +37,20 @@ GUNS = {
 
 def shade(c, k): return tuple(int(max(0, min(255, v * k))) for v in c)
 
+def painted_sprite(key, g):
+    """The pickup sprite with the art it does not show painted in (the Auto Shotgun's magazine), saved for the cube makers."""
+    im = Image.open(os.path.join(SPR, g['sprite'])).convert('RGBA')
+    for (x0, x1, y0, y1), col in g.get('paint_px', []):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                k = 1.15 - 0.3 * (y - y0) / max(1, y1 - y0)
+                im.putpixel((x, y), shade(col, k) + (255,))
+    path = '/tmp/cube_%s_painted.png' % key; im.save(path)
+    return path
+
 def sprite_model(key, g):
     im = Image.open(os.path.join(SPR, g['sprite'])).convert('RGBA'); w, h = im.size
-    for (x0, x1, y0, y1), col in g.get('paint', []):		# art the sprite does not show
+    for (x0, x1, y0, y1), col in g.get('paint_px', []):		# art the sprite does not show
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
                 k = 1.15 - 0.3 * (y - y0) / max(1, y1 - y0)
@@ -115,11 +129,24 @@ def write(key, m):
 def main():
     os.makedirs(OUT, exist_ok=True); info = {}
     for key, g in GUNS.items():
-        m = sprite_model(key, g); t = write(key, m)
+        if g.get('obj'):	# a real-world gun (owner): our model's shape, Golden Souls' sprite colours for it
+            src = os.path.join(SPR, g['sprite'])
+            if g.get('paint'):		# the model's texture is one colour all over: colour from the sprite, shaded by the texture
+                m = meshcube.model(forge, forge_sprite.join_blocks, os.path.join(REPO, 'out', 'tree', 'models', 'rsqgs', key), key, paint=meshcube.SpritePaint(painted_sprite(key, g)))
+            else:
+                m = meshcube.model(forge, forge_sprite.join_blocks, os.path.join(REPO, 'out', 'tree', 'models', 'rsqgs', key), key, meshcube.Palette(meshcube.sprite_colours(src)))
+            m.gs_px = lambda a, b: (0.0, 0.0, 0.0); g['grip'] = (0, 0)	# the grip is the model's origin
+        else:
+            m = sprite_model(key, g)
+        t = write(key, m)
         pts = np.array([c for f in m.faces() for c in f[1]]); lo, hi = pts.min(0), pts.max(0)
         gx, gy, gz = m.gs_px(*g['grip'])
         info[key] = dict(parts=t, grip_frac=((gx - lo[0]) / (hi[0] - lo[0]), (gz - lo[2]) / (hi[0] - lo[0])))
-    m = revolver_model(); t = write('revolver', m)
+    # the Revolver is a real-world gun with no Golden Souls sprite: our model's shape in the colours of the revolver study
+    study = revolver_model()
+    cols = [tuple(int(c) for c in v[0]) for v in list(study.full.values()) + [w for sub in study.fine.values() for w in sub.values()]]
+    m = meshcube.model(forge, forge_sprite.join_blocks, os.path.join(REPO, 'out', 'tree', 'models', 'rsqgs', 'revolver'), 'revolver', meshcube.Palette(cols))
+    t = write('revolver', m)
     info['revolver'] = dict(parts=t)
     json.dump(info, open(os.path.join(OUT, 'cube_parts.json'), 'w'), indent=1)
 
