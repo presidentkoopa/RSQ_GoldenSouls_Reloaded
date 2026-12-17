@@ -24,7 +24,8 @@ Batched rig test (2026-12-16, two launches: vr_control_scheme 0 and 10, RSQ Gren
 logs /tmp/gsrun/runs/gs_batch_right.log, gs_batch_left.log): with rsr_reload 0 the Reload button reloads each
 reloading gun from empty to full, the rounds coming out of the reserve, and it fires again: Revolver 0 -> 6 (reserve
 200 -> 194), Over and Under 0 -> 2, AK47 0 -> 30, Auto Shotgun 0 -> 8. Same numbers in both handedness settings (the rig
-has no view of the hands, so this shows nothing breaks left-handed, not how it looks). Dual: after a second AK47 pickup
-and +user3 the off hand holds RSQGS_Off_AK47 with 30 loaded; its trigger played 4 AKFIRE and spawned casings, but neither
-gun's loaded count moved in the log: not explained yet. Reload by hand: the rig robot (RSQ_UBQSeries tools/wskit/rig) reloads Revolver, Over and Under, AK47 and Auto
+has no view of the hands, so this shows nothing breaks left-handed, not how it looks). Dual (gs_dual.log, 2026-12-16): after a second AK47 pickup and +user3 the off hand holds RSQGS_Off_AK47 with 30
+loaded. Its trigger fires 30 shots, one every 4 tics, its count going 30 -> 25 -> 0, then a dry click; the main AK stays at 30
+until its own trigger takes it 30 -> 15. The earlier "count did not drop" was the old probe reading the off gun only
+before it fired. Reload by hand: the rig robot (RSQ_UBQSeries tools/wskit/rig) reloads Revolver, Over and Under, AK47 and Auto
 Shotgun from empty to full with the off hand, right- and left-handed, then fires (2026-12-16).
