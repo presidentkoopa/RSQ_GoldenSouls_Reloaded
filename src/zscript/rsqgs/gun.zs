@@ -1098,11 +1098,27 @@ class RSQGS_Gun : Weapon abstract
 	// Firing
 	// ------------------------------------------------------------------
 
+	// HOOKS for a weapon whose own code differs from a gun's (special.zs): can a direct-fed one fire, what one shot spawns
+	// (true: it spawned its own and nothing else is fired), and what a shot costs
+	virtual bool DirectReady() { return Ammo1 && Ammo1.Amount >= max(1, rPerShot); }
+	virtual bool CustomAttack(Actor shooter) { return false; }
+	virtual void DirectSpend() { if (Ammo1) Ammo1.Amount = max(0, Ammo1.Amount - max(1, rPerShot)); }
+	double rMisAngRnd, rMisPitRnd, rMisOfsRnd, rMisHgtRnd;	// a missile's random spread, as the parent's A_FireCustomMissile has it
+	virtual void AfterShot(Actor shooter) {}		// what the parent does beside the shot (a burn, a light, the cost in health)
+	int rBurst, rBurstRest, burstN;	// bursts: this many shots, then this many tics more before the next (Bloom's Tesla Cannon: 5, 26)
+	// MELEE as the parent's own (Blood's Pitchfork: four short A_FireBullets and A_Punch): up to four explicit bullet calls
+	int rMeleeShots; bool rMeleePunch;
+	double rMeleeAng[4], rMeleeRange[4]; int rMeleeN[4], rMeleeDmg[4], rMeleeFlags[4];
+	int shotsFired;		// every shot this gun has fired (the rig's check)
+	int rSoundEvery;		// the fire sound once at the start of a stream, then every this many shots (Blood's Spray Can: 20)
+	bool rStopOnRelease;	// the fire sound is cut when firing ends (the Spray Can's A_StopSound)
+	int streamShots;
+
 	virtual bool CanShoot()
 	{
 		if (needRelease || held == H_BOLT) return false;
 		if (rExtra == X_LID && (lidOpen || lidF > 0.05) && ManualOn()) return false;
-		if (direct) return Ammo1 && Ammo1.Amount >= max(1, rPerShot);
+		if (direct) return DirectReady();
 		switch (rAction)
 		{
 		case A_OPEN:   return magIn && magRounds > 0 && cocked;
@@ -1153,13 +1169,15 @@ class RSQGS_Gun : Weapon abstract
 		kick = (!rc || rc.GetBool()) ? rKick : 0;
 		kickOld = kick * 0.3;
 		if (!rAuto || semi) needRelease = true;
+		if (rBurst > 0) burstN++;
+		shotsFired++;
 		Buzz();
 		if (rExtra == X_SPIN) spinVel = 40;
 		if (rExtra == X_BOLT) carrier = 0;	// the bolt flies forward on the shot, then comes back if there is another round
 
 		if (direct)
 		{
-			if (Ammo1) Ammo1.Amount = max(0, Ammo1.Amount - max(1, rPerShot));
+			DirectSpend();
 			if (sCycle && Ammo1 && Ammo1.Amount >= max(1, rPerShot)) cycleIn = rCycleAt;
 			SyncAmmo();
 			return;
@@ -1354,9 +1372,15 @@ class RSQGS_Gun : Weapon abstract
 	// the fire sound of this shot
 	void FireSound(Actor who, Sound fs)
 	{
+		bool fresh = !firing;
 		firing = true;
 		fireHold = max(rTics, 2) + 3;
 		if (!fs) return;
+		if (rSoundEvery > 0)
+		{
+			if (fresh) streamShots = 0;
+			if (streamShots++ % rSoundEvery != 0) return;
+		}
 		if (rFireLoops) { if (!who.IsActorPlayingSound(FireChan(), fs)) who.A_StartSound(fs, FireChan(), CHANF_LOOPING); }
 		else who.A_StartSound(fs, FireChan(), CHANF_DEFAULT, rFireVol);
 	}
@@ -1371,6 +1395,8 @@ class RSQGS_Gun : Weapon abstract
 			firing = false;
 			if (rFireLoops) Owner.A_StopSound(FireChan());
 			if (sFireStop) Owner.A_StartSound(sFireStop, CHAN_AUTO);
+			if (rStopOnRelease) Owner.A_StopSound(FireChan());
+			burstN = 0;
 		}
 		if (cycleIn > 0 && --cycleIn == 0 && sCycle && mine && direct) Owner.A_StartSound(sCycle, CHAN_AUTO);
 		if (sIdle)
@@ -1477,7 +1503,15 @@ class RSQGS_Gun : Weapon abstract
 		else if (w.sFireLow && !w.direct && w.Loaded() <= w.rLowAt) fs = w.sFireLow;
 		w.FireSound(self, fs);
 		A_AlertMonsters();
-		if (w.rRail)
+		if (w.CustomAttack(self)) {}
+		else if (w.rMeleeShots > 0)
+		{
+			class<Actor> mp = RSQGS_Util.ClsActor(w.rPuff);
+			if (!mp) mp = "BulletPuff";
+			for (int i = 0; i < min(4, w.rMeleeShots); i++) A_FireBullets(w.rMeleeAng[i], 0, w.rMeleeN[i], w.rMeleeDmg[i], mp, w.rMeleeFlags[i], w.rMeleeRange[i]);
+			if (w.rMeleePunch) A_Punch();
+		}
+		else if (w.rRail)
 		{
 			// Golden Souls' RailBow: A_RailAttack(700, 0, 1, "Red", "Red", RGF_FULLBRIGHT|RGF_SILENT, 0, "HeartHurter", 0, 0, 0, 0, 0.00001, 1.0, "HeartParticle", 2)
 			class<Actor> hp = RSQGS_Util.ClsActor('HeartHurter');
@@ -1490,7 +1524,9 @@ class RSQGS_Gun : Weapon abstract
 			class<Actor> pr = RSQGS_Util.ClsActor(w.rProjectile);
 			double side = 0;
 			if (w.rSideOfs != 0) { side = w.sideFlip ? w.rSideOfs : -w.rSideOfs; w.sideFlip = !w.sideFlip; }
-			if (pr) A_FireProjectile(pr, 0, false, side, -5);
+			// the parent's own random spread, if it has one (Blood's Life Leech: 8 degrees across, 4 up and down)
+			if (pr) A_FireProjectile(pr, frandom(-w.rMisAngRnd, w.rMisAngRnd), false, side + frandom(-w.rMisOfsRnd, w.rMisOfsRnd),
+				-5 + frandom(-w.rMisHgtRnd, w.rMisHgtRnd), 0, frandom(-w.rMisPitRnd, w.rMisPitRnd));
 		}
 		else if (w.rDamage > 0)
 		{
@@ -1506,6 +1542,7 @@ class RSQGS_Gun : Weapon abstract
 			if (w.CanEject()) w.Eject();
 			else if (cs) A_FireProjectile(cs, 5, false, 2, -8);	// flat screen: Golden Souls' own throw
 		}
+		w.AfterShot(self);
 		w.Shot();
 		if (w.both)
 		{
@@ -1542,6 +1579,7 @@ class RSQGS_Gun : Weapon abstract
 		// the Golden Souls fire time between shots
 		// the shot frame is one tic; a gun that fires every tic (Bloom's chaingun: four 1-tic shots and A_Refire) skips the wait
 		int t = (invoker.direct && invoker.rDirectTics > 0 ? invoker.rDirectTics : invoker.rTics) - 1;
+		if (invoker.rBurst > 0 && invoker.burstN >= invoker.rBurst) { invoker.burstN = 0; t += invoker.rBurstRest; }
 		if (t <= 0) return ResolveState("FireEnd");
 		A_SetTics(t);
 		return null;
