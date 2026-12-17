@@ -1170,7 +1170,11 @@ class RSQGS_Gun : Weapon abstract
 	bool AltHas(int n)
 	{
 		if (direct) return Ammo1 && Ammo1.Amount >= n;
-		return CanShoot() && Loaded() >= max(1, n);
+		if (!CanShoot()) return false;
+		// a gun that holds fewer than the cost (the Flare Gun's starburst, 8 flares, from its one): the loaded round and the
+		// rest from the reserve
+		if (rMagCap < n) return Loaded() >= 1 && Loaded() + (Ammo1 ? Ammo1.Amount : 0) >= n;
+		return Loaded() >= max(1, n);
 	}
 	void AltSpend(int n)
 	{
@@ -1179,7 +1183,11 @@ class RSQGS_Gun : Weapon abstract
 			if (!(sv_infiniteammo || (Owner && Owner.FindInventory('PowerInfiniteAmmo', true)))) Ammo1.Amount -= n;
 			return;
 		}
-		magRounds = max(0, magRounds - max(0, n - 1));
+		if (rMagCap < n)
+		{
+			if (Ammo1 && !(sv_infiniteammo || (Owner && Owner.FindInventory('PowerInfiniteAmmo', true)))) Ammo1.Amount = max(0, Ammo1.Amount - (n - Loaded()));
+		}
+		else magRounds = max(0, magRounds - max(0, n - 1));
 		Shot();
 	}
 
