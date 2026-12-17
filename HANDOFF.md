@@ -26,4 +26,5 @@ reloading gun from empty to full, the rounds coming out of the reserve, and it f
 200 -> 194), Over and Under 0 -> 2, AK47 0 -> 30, Auto Shotgun 0 -> 8. Same numbers in both handedness settings (the rig
 has no view of the hands, so this shows nothing breaks left-handed, not how it looks). Dual: after a second AK47 pickup
 and +user3 the off hand holds RSQGS_Off_AK47 with 30 loaded; its trigger played 4 AKFIRE and spawned casings, but neither
-gun's loaded count moved in the log: not explained yet. Still not shown: a whole reload by hand with the off hand.
+gun's loaded count moved in the log: not explained yet. Reload by hand: the rig robot (RSQ_UBQSeries tools/wskit/rig) reloads Revolver, Over and Under, AK47 and Auto
+Shotgun from empty to full with the off hand, right- and left-handed, then fires (2026-12-16).
