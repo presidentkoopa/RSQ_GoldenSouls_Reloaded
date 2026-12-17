@@ -46,39 +46,39 @@ BODY_SKIN = {'railbow': {10: 'scope_glass.png'}}
 G = {}
 def gun(key, **k): k['key'] = key; G[key] = k
 
-gun('revolver', cls='RSQGS_Revolver', parent='Revolver', spr='RGRV', tag='Revolver', slot=2, order=1900, flags='+WEAPON.WIMPY_WEAPON',
+gun('revolver', icon='PISTA0', cls='RSQGS_Revolver', parent='Revolver', spr='RGRV', tag='Revolver', slot=2, order=1900, flags='+WEAPON.WIMPY_WEAPON',
     msg='You got a revolver', obit="%o didn't know that the perfect number is six, according to %k's revolver",
     reserve='Rev_Ammo', loaded='REV_Shot', cap=6, kind='cylinder', per_load=6, hold='T', held='rounds', extra=('rounds', 'X_LOADED'),
     bullets=('REVFIRE', 2.6, 0, 1, 20), tics=20, auto=False, casing=None, break_case='RifleCasing',
     snd=dict(open='REVOPEN', close='REVCLOSE', load='REVINSR', eject='REVEJECT', draw='SWAPREV'),
     kick=0.03, buzz=(0.6, 6, False), dual='Revolver')
-gun('overunder', cls='RSQGS_OverUnder', parent='OverandUnder', spr='RGOU', tag='Over and Under', slot=3, order=300, flags='',
+gun('overunder', icon='OUWSA0', cls='RSQGS_OverUnder', parent='OverandUnder', spr='RGOU', tag='Over and Under', slot=3, order=300, flags='',
     msg='you got the over and under shotgun!', obit='%o got hunted and killed by %k\'s over and under',
     reserve='Shell', loaded='OaU_Shot', cap=2, kind='break', per_load=0, hold='X', held='shell', extra=('shells', 'X_LOADED'),
     bullets=('OUFIRE', 1.5, 2.0, 10, 5), tics=12, auto=False, casing=None, break_case='ASHOTCasing',
     alt=('ALT_BOTH', dict(rAltSpreadXY=3.0, rAltSpreadZ=4.0, rAltBullets=20, sFireBoth='"OUFIREB"')),
     snd=dict(open='OUOPEN', close='OUCLOSE', load='OUSHEL1', eject='OUEJECT', draw='SwapSHT'),
     kick=0.04, buzz=(0.8, 8, True), dual='Over and Under')
-gun('ak47', cls='RSQGS_AK47', parent='AK47', spr='RGAK', tag='AK47', slot=4, order=1900, flags='',
+gun('ak47', icon='AK4IA0', cls='RSQGS_AK47', parent='AK47', spr='RGAK', tag='AK47', slot=4, order=1900, flags='',
     msg='You picked up an Assault rifle', obit='%o got his strike countered by %k\'s AK47',
     reserve='AK_Mag', loaded='AK_Shot', cap=30, kind='mag', hold='A', held='mag', bolt_travel=7.0, lock_back=False,
     bullets=('AKFIRE', 7.6, 3.2, 1, 12), tics=4, auto=True, casing='RifleCasing', case_flat='Casing_AssaultRifle', eject='right',
     more=dict(sFireLow='"AKFIRE2"', rLowAt=10, rFireVol=0.8),
     snd=dict(magout='AKEJECT', magin='AKINSERT', back='AKBOLT1', fwd='AKBOLT2', draw='SWAPAK'),
     kick=0.014, buzz=(0.45, 4, False), dual='AK47')
-gun('autoshotgun', cls='RSQGS_AutoShotgun', parent='AutoShotgun', spr='RGAS', tag='Auto Shotgun', slot=3, order=1300, flags='',
+gun('autoshotgun', icon='ASHWA0', cls='RSQGS_AutoShotgun', parent='AutoShotgun', spr='RGAS', tag='Auto Shotgun', slot=3, order=1300, flags='',
     msg='You got the semi-automatic shotgun!', obit='%o chewed on %k\'s boomstick.',
     reserve='Shell', loaded='Ammoshotgun', cap=8, kind='mag', hold='E', held='mag', bolt_travel=6.0, lock_back=True,
     bullets=('weapons/autoshotgunfire', 8.0, 6.0, 10, 6), tics=9, auto=True, casing='ASHOTCasing', case_flat='Casing_AutoShotgun', eject='right',
     more=dict(rFireVol=0.8),
     snd=dict(magout='rsqgs/magout', magin='rsqgs/magin', back='SHTRELO', fwd='SHTRELO', draw='SWAPAUT'),
     kick=0.03, buzz=(0.7, 7, True), dual='Auto Shotgun')
-gun('cannon', cls='RSQGS_Cannon', parent='Cannon', spr='RGCN', tag='Cannon', slot=5, order=2500, flags='',
+gun('cannon', icon='CNWDA0', cls='RSQGS_Cannon', parent='Cannon', spr='RGCN', tag='Cannon', slot=5, order=2500, flags='',
     msg='you got a portable cannon', obit='',
     reserve='CannonballAmmo', loaded=None, cap=0, kind='direct',
     missile=('weapons/cannonfire', 'Bulletbill_cannon'), tics=19, auto=False,
     snd=dict(draw='SWAPCN'), kick=0.06, buzz=(1.0, 12, True), dual='Cannon')
-gun('spikegun', cls='RSQGS_SpikeGun', parent='SpikeGun', spr='RGSP', tag='Spikegun', slot=6, order=1, flags='',
+gun('spikegun', icon='NAGWA0', cls='RSQGS_SpikeGun', parent='SpikeGun', spr='RGSP', tag='Spikegun', slot=6, order=1, flags='',
     msg='You got the spike gun!', obit='',
     reserve='Spikeammo', loaded=None, cap=0, kind='direct',
     missile=('weapons/spikegun', 'SpikePlayer'), tics=6, auto=True,
@@ -86,7 +86,7 @@ gun('spikegun', cls='RSQGS_SpikeGun', parent='SpikeGun', spr='RGSP', tag='Spikeg
                              sAltIn='"weapons/spikechange1"', sAltOut='"weapons/spikechange2"')),
     more=dict(rSideOfs=1.5),
     snd=dict(draw='SwapSPK'), kick=0.012, buzz=(0.35, 3, False), dual='Spikegun')
-gun('railbow', cls='RSQGS_RailBow', parent='RailBow', spr='RGRB', tag='RailBow', slot=7, order=800, flags='',
+gun('railbow', icon='RBGWA0', cls='RSQGS_RailBow', parent='RailBow', spr='RGRB', tag='RailBow', slot=7, order=800, flags='',
     msg='you got the railbow gun!', obit='',
     reserve='RainbowAmmo', loaded=None, cap=0, kind='direct', extra=('glass', 'X_SCOPE'),
     rail=('RailSND', 700), tics=19, auto=False,

@@ -60,3 +60,6 @@ Debug page now shows its tooltips (it lacked the tooltip menu class).
 Agent C pass (2026-12-17): per-gun check against the real or parent gun: Revolver and Over and Under break open, AK47 does not lock
 back (as a real AK), Auto Shotgun locks back, RailBow keeps its 8-tic charge and charge sound; True Bullets, Ballistics and True
 Bullet Speed rows present; sound audit clean. No change needed beyond the shared gun code (identical to Blood's and Bloom's).
+
+RSQ Wheel (owner, 2026-12-17: every weapon on the Wheel): each class names the parent's own pickup art as Inventory.Icon (our
+weapons spawn on TNT1 and draw their model at run time, so the Wheel had no card art); the Pitchfork its first-person sprite.
