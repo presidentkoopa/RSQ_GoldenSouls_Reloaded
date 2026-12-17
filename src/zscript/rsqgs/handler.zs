@@ -26,7 +26,7 @@ class RSQGS_Handler : EventHandler
 		int now = p.cmd.buttons, was = p.oldbuttons;
 		if ((now & BT_ZOOM) && !(was & BT_ZOOM) && RSQGS_Gun(p.ReadyWeapon)) RSQGS_Kicking.Start(mo);
 		if ((now & BT_USER3) && !(was & BT_USER3)) RSQGS_Dual.Toggle(p);
-		if ((now & BT_RELOAD) && !(was & BT_RELOAD))
+		if ((now & (BT_RELOAD | BT_MAINHANDRELOAD | BT_OFFHANDRELOAD)) && !(was & (BT_RELOAD | BT_MAINHANDRELOAD | BT_OFFHANDRELOAD)))
 		{
 			let o = RSQGS_Gun(p.OffhandWeapon);
 			if (o && o.rigReady) o.QuickReload(mo);

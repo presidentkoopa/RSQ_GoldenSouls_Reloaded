@@ -29,3 +29,7 @@ loaded. Its trigger fires 30 shots, one every 4 tics, its count going 30 -> 25 -
 until its own trigger takes it 30 -> 15. The earlier "count did not drop" was the old probe reading the off gun only
 before it fired. Reload by hand: the rig robot (RSQ_UBQSeries tools/wskit/rig) reloads Revolver, Over and Under, AK47 and Auto
 Shotgun from empty to full with the off hand, right- and left-handed, then fires (2026-12-16).
+
+Dual-wield reloads (2026-12-16, rig gs_dualreload): the Reload button now answers QuestZDoom's three reload buttons
+(BT_RELOAD, BT_MAINHANDRELOAD, BT_OFFHANDRELOAD) as WoS does. With a gun in each hand one press reloads both (AK47s 0 -> 30
+each); the Flick Down gesture reloads only the gun that flicked (off-hand AK 0 -> 30, main left at 0).
