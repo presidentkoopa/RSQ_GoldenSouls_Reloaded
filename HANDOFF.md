@@ -41,3 +41,5 @@ Original. A changed look waits for an empty off hand and a gun not firing.
 Maximum-detail cube guns on the rig (robot_gs_cubemax, robot_gs_auto): Revolver, Over and Under, AK47, Auto Shotgun empty to
 full by hand in both hands in the cube look. The robot now waits for its hand to arrive after each move: with these meshes
 the rig's software renderer runs several tics a frame and a fixed wait read the hand before it had moved.
+
+Gun Look default is Cube (owner, 2026-12-16), Cube listed first in the menu. Next (owner): FX Lab: Guns looks on the cube guns (see Bloom HANDOFF).
