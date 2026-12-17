@@ -19,3 +19,11 @@ Licences still open: the coach gun (Pippa) and the AK47 model carry none in thei
 Cube look (2026-12-16, owner: no tests for it): RSQ_GoldenSouls_Reloaded_Cube_0.1.pk3, built and audited, never run on
 the rig. Faces a gun: AK 6767, Over and Under 4639, Auto Shotgun 4351, Cannon 6717, Spike Gun 7187, RailBow 5077,
 Revolver 14803 (heavy for Quest; its forge study has many quarter cubes).
+
+Batched rig test (2026-12-16, two launches: vr_control_scheme 0 and 10, RSQ Grenade, no RSQ Controls, god mode;
+logs /tmp/gsrun/runs/gs_batch_right.log, gs_batch_left.log): with rsr_reload 0 the Reload button reloads each
+reloading gun from empty to full, the rounds coming out of the reserve, and it fires again: Revolver 0 -> 6 (reserve
+200 -> 194), Over and Under 0 -> 2, AK47 0 -> 30, Auto Shotgun 0 -> 8. Same numbers in both handedness settings (the rig
+has no view of the hands, so this shows nothing breaks left-handed, not how it looks). Dual: after a second AK47 pickup
+and +user3 the off hand holds RSQGS_Off_AK47 with 30 loaded; its trigger played 4 AKFIRE and spawned casings, but neither
+gun's loaded count moved in the log: not explained yet. Still not shown: a whole reload by hand with the off hand.
