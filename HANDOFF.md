@@ -16,8 +16,7 @@ Rig runs never load RSQ Controls (owner, 2026-12-16): its first-start questions 
 
 Licences still open: the coach gun (Pippa) and the AK47 model carry none in their files (meshes/SOURCES.txt).
 
-Cube look (2026-12-16, owner: no tests for it): RSQ_GoldenSouls_Reloaded_Cube_0.1.pk3, built and audited, never run on
-the rig. Faces a gun: AK 6767, Over and Under 4639, Auto Shotgun 4351, Cannon 6717, Spike Gun 7187, RailBow 5077,
+Cube guns (Gun Look, below), faces a gun: AK 6767, Over and Under 4639, Auto Shotgun 4351, Cannon 6717, Spike Gun 7187, RailBow 5077,
 Revolver 14803 (heavy for Quest; its forge study has many quarter cubes).
 
 Batched rig test (2026-12-16, two launches: vr_control_scheme 0 and 10, RSQ Grenade, no RSQ Controls, god mode;
