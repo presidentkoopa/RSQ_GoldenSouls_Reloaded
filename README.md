@@ -29,11 +29,12 @@ more saturated (`tools/lib/looks.py`).
 
 ## The cube look
 
-`pk3/RSQ_GoldenSouls_Reloaded_Cube_0.1.pk3` is the same set with cube guns made from Golden Souls' own pickup sprites
-(Voxel CubeKit's forge_sprite; the Revolver is the cube study `forge/gs1_revolver.py`). Load it in place of the regular
-pk3, never both. The Auto Shotgun's magazine, the Over and Under's shells and the RailBow's scope are added art, since the
-sprites show none. `tools/cube_guns.py` makes the meshes (`meshes/cube/`), `python3 tools/build.py --look cube --pk3`
-builds it. Look: `docs/cube_look_all_guns.png`.
+Gun Look, at the top of the options menu, switches every gun between its own model and cube guns made from Golden Souls'
+own pickup sprites (Voxel CubeKit's forge_sprite; the Revolver is the cube study `forge/gs1_revolver.py`). Both looks are
+in the one pk3, and each look reloads against its own measurements; a gun changes look when the off hand is empty and it
+is not firing. The Auto Shotgun's magazine, the Over and Under's shells and the RailBow's scope are added art, since the
+sprites show none. `tools/cube_guns.py` makes the meshes (`meshes/cube/`); `python3 tools/build.py` builds the cube tree
+too and merges it in (`tools/lib/lookmerge.py`, sprite names RZ + the gun's two letters). Look: `docs/cube_look_all_guns.png`.
 
 Rebuild: `python3 tools/build.py --pk3` (audits every sound and model file first).
 

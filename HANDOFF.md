@@ -33,3 +33,8 @@ Shotgun from empty to full with the off hand, right- and left-handed, then fires
 Dual-wield reloads (2026-12-16, rig gs_dualreload): the Reload button now answers QuestZDoom's three reload buttons
 (BT_RELOAD, BT_MAINHANDRELOAD, BT_OFFHANDRELOAD) as WoS does. With a gun in each hand one press reloads both (AK47s 0 -> 30
 each); the Flick Down gesture reloads only the gun that flicked (off-hand AK 0 -> 30, main left at 0).
+
+Gun Look (2026-12-16, owner: cube models as an option, in the menu): the cube pk3 is gone; the regular pk3 carries both looks
+(tools/lib/lookmerge.py, gun.zs CheckLook, rsqgs_look). Rig robot, both hands, both looks (robot_gs_cube, robot_gs_orig):
+Revolver 0 -> 6, Over and Under 0 -> 2, AK47 0 -> 30, Auto Shotgun 0 -> 8 by hand, drawn with RZ sprites in Cube and RG in
+Original. A changed look waits for an empty off hand and a gun not firing.

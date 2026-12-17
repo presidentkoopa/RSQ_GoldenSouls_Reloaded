@@ -186,6 +186,10 @@ class RSQGS_Gun : Weapon abstract
 	}
 
 	virtual void SetupRig() {}
+	// GUN LOOK (rsqgs_look, the options menu): the cube look's own measurements, from its own meshes (tools/lib/lookmerge.py).
+	// A gun with no cube model keeps its own.
+	virtual void SetupRigCube() { SetupRig(); }
+	int look;		// the look the measurements and parts are in now: 0 the gun's own, 1 cubes
 
 	// ---- compact rig setters for SetupRig() ----
 	void RigAmmo(Name orig, Name reserve, Name loaded, Name spr, int cap)
@@ -390,6 +394,27 @@ class RSQGS_Gun : Weapon abstract
 	// Per tic
 	// ------------------------------------------------------------------
 
+	// The player's Gun Look. Measurements and parts change together, and only while nothing is in the off hand and the gun
+	// is not firing, so a reload never changes shape under the hand.
+	void CheckLook(PlayerInfo plr)
+	{
+		let c = CVar.GetCVar('rsqgs_look', plr);
+		int want = c ? clamp(c.GetInt(), 0, 1) : 0;
+		if (want == look || held != H_NONE || firing) return;
+		int old = sprIdx;
+		look = want;
+		if (look == 1) SetupRigCube(); else SetupRig();
+		ApplyHold();
+		ApplyPort();
+		ApplyMuzzle();
+		if (rMagMouth <= 0) rMagMouth = rMagRailLen;
+		if (rMagSeat <= 0) rMagSeat = 0.008;
+		sprIdx = GetSpriteIndex(rSprite);
+		// the parts already on screen: this gun's layers and the hands' layers showing this gun
+		for (let q = plr.psprites; q; q = q.Next)
+			if (q.Sprite == old && (q.Caller == self || q.Caller == hands)) q.Sprite = sprIdx;
+	}
+
 	override void DoEffect()
 	{
 		Super.DoEffect();
@@ -400,6 +425,7 @@ class RSQGS_Gun : Weapon abstract
 		if (noAmmoWait > 0) noAmmoWait--;
 		if (laterIn > 0 && --laterIn == 0 && sLater) pm.A_StartSound(sLater, CHAN_AUTO);
 		if (needLoad) FirstLoad();
+		CheckLook(plr);
 		if (buzzWait > 0 && --buzzWait == 0) BuzzNow();
 		if (rNonStd)
 		{
