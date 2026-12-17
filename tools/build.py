@@ -84,14 +84,22 @@ def measure(key, P):
     R['muzzle'] = np.array([A[:, 0].max(), (tip[:, 1].min() + tip[:, 1].max()) / 2, (tip[:, 2].min() + tip[:, 2].max()) / 2])
     if key == 'cannon': R['muzzle'][1:] = [0.0, (A[:, 2].min() + A[:, 2].max()) / 2]
     if g['kind'] == 'mag':
-        M = pts('mag'); top, bot = ends(M, (0, 0, 1))
-        top[2] = M[:, 2].max(); bot[2] = M[:, 2].min()
-        R.update(magtop=top, magbot=bot, maggrab=bot + np.array([0, 0, min(6.0, (top[2] - bot[2]) * 0.4)]), rail=np.array([0.0, 0.0, 1.0]))
+        # a magazine under the gun goes in upward; one on top (the Spike Gun's original) goes in downward
+        M = pts('mag'); body = pts('body'); up = M[:, 2].mean() < body[:, 2].mean()
+        top, bot = ends(M, (0, 0, 1))
+        if up: top[2] = M[:, 2].max(); bot[2] = M[:, 2].min()
+        else: top, bot = bot, top; top[2] = M[:, 2].min(); bot[2] = M[:, 2].max()
+        rail = np.array([0.0, 0.0, 1.0 if up else -1.0])
+        R.update(magtop=top, magbot=bot, maggrab=bot + rail * min(6.0, abs(top[2] - bot[2]) * 0.4), rail=rail)
         Bt = pts('bolt'); side = Bt[np.abs(Bt[:, 1]) > np.abs(Bt[:, 1]).max() - 1.0]
         R['boltgrab'] = side.mean(0)
         body = pts('body'); c = Bt.mean(0)
         near = body[(np.abs(body[:, 0] - c[0]) < 5) & (np.abs(body[:, 2] - c[2]) < 3)]
         R['eject'] = np.array([c[0], (near[:, 1].min() if len(near) else -2.5) - 0.3, c[2]])
+    if g['kind'] == 'muzzle':
+        # the ball goes in at the muzzle, along the bore: the port a ball's radius inside the mouth
+        Bl = pts(g['held']); r = (Bl[:, 0].max() - Bl[:, 0].min()) / 2
+        R.update(port=R['muzzle'] - np.array([r, 0.0, 0.0]))
     if g['kind'] == 'cylinder':
         C = pts('cylinder'); lo, hi = C.min(0), C.max(0); c = (lo + hi) / 2
         R.update(port=np.array([lo[0], c[1], c[2]]), grab=c)
@@ -146,6 +154,7 @@ def frames(key):
     if g['kind'] == 'mag': f['B'] = 'mag'; f['C'] = 'bolt'
     if g['kind'] == 'cylinder': f['C'] = 'cylinder'; f['E'] = g['held']
     if g['kind'] == 'break': f['C'] = 'barrels'; f['E'] = g['held']
+    if g['kind'] == 'muzzle': f['E'] = g['held']
     if 'extra' in g: f['D'] = g['extra'][0]
     return f
 
@@ -164,7 +173,7 @@ def gun_class(key, R, h):
     a = lambda t: L.append('\t\t' + t)
     a("RigAmmo(%s, %s, %s, '%s', %d);" % (zname(g['parent']), zname(g['reserve']), zname(g['loaded']), g['spr'], g['cap']))
     if g['kind'] == 'mag':
-        a('RigMag(%s, (0, 0, 1), 0.08, %s, %s);' % (v3(R['magtop']), v3(R['maggrab']), v3(R['magbot'])))
+        a('RigMag(%s, (%g, %g, %g), 0.08, %s, %s);' % (v3(R['magtop']), *R['rail'], v3(R['maggrab']), v3(R['magbot'])))	# rail: a direction, not cm
         a('RigAction(A_CLOSED, %s, (-1, 0, 0), %.3f);%s' % (v3(R['boltgrab']), g['bolt_travel'] / 100.0, ' rLockBack = true;' if g.get('lock_back') else ''))
         a('RigSounds("%s", "%s", "%s", "%s", "%s");' % (s['magout'], s['magin'], s['back'], s['fwd'], s['magin']))
         a('rEject = %s; rEjectMode = 1;' % v3(R['eject']))
@@ -179,6 +188,10 @@ def gun_class(key, R, h):
         a('rHinge = %s; rHingeRot = (0, -30, 0);	// the barrels drop on the hinge' % v3(R['hinge']))
         a('RigSounds("%s", "%s", "%s", "%s", "%s");' % (s['open'], s['close'], s['open'], s['close'], s['load']))
         a("rBreakCase = '%s'; sEject = \"%s\";" % (g['break_case'], s['eject']))
+    elif g['kind'] == 'muzzle':
+        # one ball at a time into the muzzle, nothing to open (the ball shows in the bore while loaded)
+        a('RigPort(%s, %s, %d, false);	// the muzzle' % (v3(R['port']), v3(R['port']), g['per_load']))
+        a('RigSounds("%s", "%s", "%s", "%s", "%s");' % (s['load'], s['load'], s['load'], s['load'], s['load']))
     else:
         a('rFeed = F_DIRECT;')
     if 'bullets' in g:

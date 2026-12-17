@@ -1,4 +1,15 @@
-# HANDOFF (2026-12-16)
+# HANDOFF (2026-12-17)
+
+Every gun now loads by hand (owner's charter, 2026-12-17: every gun animated, every VR mechanic, the parent's sounds and
+damage). Cannon: a muzzle loader, cap 1 (tools/make_cannonball.py adds a 7 cm ball to the mesh, meshes/cannon/cannon_rig.md3;
+the cube Cannon has a bore cut and the ball in it, tools/cube_guns.py ball=True); the ball shows in the bore while loaded
+(X_LOADED), the off hand carries it (hold T) and pushes it in at the muzzle (build.py kind 'muzzle': RigPort at the muzzle,
+nothing to open); sound rsqgs/ballin (CombatFX RL_MagPlace). Spike Gun: a 50-spike magazine (our mesh's magazine on top,
+going in downward: build.py now reads a magazine's rail from where it sits; the cube's spike strip under it, upward), the
+cross knob racks (A_CLOSED, 4 cm, Golden Souls' spikechange sounds), the spike bomb takes 10 from the magazine
+(gun.zs AltHas/AltSpend; a gun firing from its reserve still pays from the reserve). Built and audited; not yet loaded
+in the engine (the owner's no-launch order).
+
 
 0.1 built and checked on the rig, one run on the owner's own Golden Souls 1.4 (SDMLITE + GS1 pk3s) with RSQ Grenade
 loaded (RSQ Controls was loaded too in that run; it is no longer part of rig runs), god mode: loads with no script error; each of the eight guns selected, fired, alt-fired,

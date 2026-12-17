@@ -12,8 +12,8 @@ MESH = {
  'overunder': dict(src=M + 'overunder/overunder.md3', length_cm=96.0, fatten=1.35, parts={'barrels': [0, 1, 2, 3, 4, 5], 'shell': [7]}, drop=[8]),
  'ak47': dict(src=M + 'ak47/ak47.md3', length_cm=87.0, drop=[3, 4, 5], parts={'mag': [2], 'bolt': [1]}, centre_on=0),
  'autoshotgun': dict(src=M + 'autoshotgun/AssaultShotgun.md3', frame=4, length_cm=93.5, parts={'mag': [6]}, centre_on=3),
- 'cannon': dict(src=M + 'cannon/cannon.md3', length_cm=100.0, parts={}),
- 'spikegun': dict(src=M + 'spikegun/spikegun.md3', length_cm=49.0, parts={}),
+ 'cannon': dict(src=M + 'cannon/cannon_rig.md3', length_cm=100.0, parts={'ball': [1]}, not_length=[1]),	# tools/make_cannonball.py
+ 'spikegun': dict(src=M + 'spikegun/spikegun.md3', length_cm=49.0, parts={'mag': [1, 2, 3, 6, 7], 'bolt': [5]}),	# the spike magazine (its strips and spikes); the cross knob racks it
  'railbow': dict(src=M + 'railbow/XM21.md3', length_cm=105.0, parts={}, centre_on=9),
 }
 
@@ -75,17 +75,19 @@ gun('autoshotgun', icon='ASHWA0', cls='RSQGS_AutoShotgun', parent='AutoShotgun',
     kick=0.03, buzz=(0.7, 7, True), dual='Auto Shotgun')
 gun('cannon', icon='CNWDA0', cls='RSQGS_Cannon', parent='Cannon', spr='RGCN', tag='Cannon', slot=5, order=2500, flags='',
     msg='you got a portable cannon', obit='',
-    reserve='CannonballAmmo', loaded=None, cap=0, kind='direct',
+    # a muzzle loader (2026-12-17, the charter: every gun loads by hand): one ball at the muzzle after each shot, seen in the bore
+    reserve='CannonballAmmo', loaded=None, cap=1, kind='muzzle', per_load=1, hold='T', held='ball', extra=('ball', 'X_LOADED'),
     missile=('weapons/cannonfire', 'Bulletbill_cannon'), tics=19, auto=False,
-    snd=dict(draw='SWAPCN'), kick=0.06, buzz=(1.0, 12, True), dual='Cannon')
+    snd=dict(load='rsqgs/ballin', draw='SWAPCN'), kick=0.06, buzz=(1.0, 12, True), dual='Cannon')
 gun('spikegun', icon='NAGWA0', cls='RSQGS_SpikeGun', parent='SpikeGun', spr='RGSP', tag='Spikegun', slot=6, order=1, flags='',
     msg='You got the spike gun!', obit='',
-    reserve='Spikeammo', loaded=None, cap=0, kind='direct',
+    # a 50-spike magazine on top, swapped by hand; the cross knob racks the first spike in; the spike bomb takes ten from it
+    reserve='Spikeammo', loaded=None, cap=50, kind='mag', hold='A', held='mag', bolt_travel=4.0, lock_back=False,
     missile=('weapons/spikegun', 'SpikePlayer'), tics=6, auto=True,
     alt=('ALT_MISSILE', dict(rAltProjectile="'SpikeBomb'", rAltCost=10, rAltTics=12, rAltInTics=13, rAltPitch=10, sAlt='"weapons/spikebomb"',
                              sAltIn='"weapons/spikechange1"', sAltOut='"weapons/spikechange2"')),
     more=dict(rSideOfs=1.5),
-    snd=dict(draw='SwapSPK'), kick=0.012, buzz=(0.35, 3, False), dual='Spikegun')
+    snd=dict(magout='rsqgs/magout', magin='rsqgs/magin', back='weapons/spikechange1', fwd='weapons/spikechange2', draw='SwapSPK'), kick=0.012, buzz=(0.35, 3, False), dual='Spikegun')
 gun('railbow', icon='RBGWA0', cls='RSQGS_RailBow', parent='RailBow', spr='RGRB', tag='RailBow', slot=7, order=800, flags='',
     msg='you got the railbow gun!', obit='',
     reserve='RainbowAmmo', loaded=None, cap=0, kind='direct', extra=('glass', 'X_SCOPE'),
@@ -105,6 +107,7 @@ SOUNDS = {
  'rsqgs/magfloor': 'pistol/magdrop/DeagleMagToss.wav',
  'rsqgs/kick': 'melee/unsorted/SWING1.ogg',
  'rsqgs/kickhit': 'melee/unsorted/PUNCH.ogg',
+ 'rsqgs/ballin': 'launcher/unsorted/RL_MagPlace.ogg',	# a cannonball pushed home in the Cannon's muzzle
 }
 
 
@@ -121,7 +124,7 @@ def cube_mesh():
         if 'grip_frac' in i: c['grip'] = (i['grip_frac'][0] * L, 0, i['grip_frac'][1] * L)
         else: c['grip'] = spec['grip']
         names = {'ak47': ('mag', 'bolt'), 'autoshotgun': ('mag', 'bolt'), 'overunder': ('barrels', 'shell', 'shells'),
-                 'revolver': ('cylinder', 'rounds'), 'railbow': ('glass',)}.get(key, ())
+                 'revolver': ('cylinder', 'rounds'), 'railbow': ('glass',), 'spikegun': ('mag', 'bolt'), 'cannon': ('ball',)}.get(key, ())
         c['parts'] = {n: [t[n]] for n in names}
         if key == 'railbow': c['scope_surface'] = t['scope']
         out[key] = c

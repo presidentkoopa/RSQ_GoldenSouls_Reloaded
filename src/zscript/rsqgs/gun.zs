@@ -1165,6 +1165,24 @@ class RSQGS_Gun : Weapon abstract
 		Throw(CaseOf(rCasing));
 	}
 
+	// ALT_MISSILE's cost: from the reserve on a gun that fires from it, else from what is loaded (the Spike Gun's magazine:
+	// the spike bomb takes ten of its spikes, the chambered one and nine more)
+	bool AltHas(int n)
+	{
+		if (direct) return Ammo1 && Ammo1.Amount >= n;
+		return CanShoot() && Loaded() >= max(1, n);
+	}
+	void AltSpend(int n)
+	{
+		if (direct)
+		{
+			if (!(sv_infiniteammo || (Owner && Owner.FindInventory('PowerInfiniteAmmo', true)))) Ammo1.Amount -= n;
+			return;
+		}
+		magRounds = max(0, magRounds - max(0, n - 1));
+		Shot();
+	}
+
 	void Shot()
 	{
 		let rc = Owner && Owner.player ? CVar.GetCVar("rsq_recoil", Owner.player) : null;
@@ -1450,7 +1468,7 @@ class RSQGS_Gun : Weapon abstract
 			return ResolveState("Shoot");
 		}
 		// ALT_MISSILE
-		if (!w.Ammo1 || w.Ammo1.Amount < w.rAltCost) return ResolveState("Dry");
+		if (!w.AltHas(w.rAltCost)) { if (!w.direct && w.PointedDown(PlayerPawn(self))) { w.QuickReload(PlayerPawn(self)); w.needRelease = true; return ResolveState("AltHeld"); } return ResolveState("Dry"); }
 		if (w.sAltIn) A_StartSound(w.sAltIn, CHAN_AUTO);
 		return ResolveState("AltMissile");
 	}
@@ -1460,8 +1478,8 @@ class RSQGS_Gun : Weapon abstract
 	{
 		let w = invoker;
 		class<Actor> pr = RSQGS_Util.ClsActor(w.rAltProjectile);
-		if (!pr || !w.Ammo1 || w.Ammo1.Amount < w.rAltCost) return ResolveState("AltMissileEnd");
-		if (!(sv_infiniteammo || FindInventory('PowerInfiniteAmmo', true))) w.Ammo1.Amount -= w.rAltCost;
+		if (!pr || !w.AltHas(w.rAltCost)) return ResolveState("AltMissileEnd");
+		w.AltSpend(w.rAltCost);
 		if (w.sAlt) A_StartSound(w.sAlt, w.FireChan());
 		A_AlertMonsters();
 		A_FireProjectile(pr, 0, false, 0, -5, 0, -w.rAltPitch);

@@ -55,8 +55,8 @@ the magazine and one in the chamber.
 | 3 | **Over and Under** | one barrel | **both barrels**, 20 pellets | 2 | breaks open, a shell into each barrel, flick it shut |
 | 3 | **Auto Shotgun** | 10 pellets, automatic | - | 8 + 1 | the drum, then the charging handle if it ran dry (it locks back empty) |
 | 4 | **AK47** | automatic | - | 30 + 1 | the magazine, then the charging handle if it ran dry |
-| 5 | **Cannon** | Golden Souls' cannonball | - | your cannonballs | no reload |
-| 6 | **Spike Gun** | spikes, from its two barrels in turn | **spike bomb** | your spikes | no reload |
+| 5 | **Cannon** | Golden Souls' cannonball | - | 1 | a muzzle loader: push a cannonball into the muzzle from your other hand; you can see it in the bore while loaded |
+| 6 | **Spike Gun** | spikes, from its two barrels in turn | **spike bomb**, 10 spikes from the magazine | 50 + 1 | the spike magazine, then the cross knob if it ran dry |
 | 7 | **RailBow** | Golden Souls' rail, after its 8-tic charge | **the scope**: the picture in the rifle's scope, on and off | your arrows | no reload |
 
 <p align="right"><a href="#install">top &uarr;</a></p>
@@ -172,12 +172,12 @@ Options > Golden Souls VR Weapons. Every row has its tooltip in the menu.
 
 <a name="progress"></a><img src="docs/img/h2_progress.gif" alt="Progress">
 
-**About 80% of the pack's plan, 2026-12-17.**
+**About 85% of the pack's plan, 2026-12-17.**
 
 | | |
 |---|---|
-| **Done** | All seven guns with their parent's shots, damage and sounds; reloads by hand, by button and by gesture; charging handles after a dry reload; dual wield; Gun Look with cube guns at maximum detail; RSQ Wheel cards; tooltips on every option. |
-| **Rig** | The rig's robot hand reloads every hand-reload gun in both hands and both looks, including racking the charging handle. The newest code (the shared weapon hooks and the Wheel icons) has not been through the rig yet. |
+| **Done** | All seven guns with their parent's shots, damage and sounds; reloads by hand, by button and by gesture (the Cannon now loads at the muzzle, the Spike Gun takes a magazine); charging handles after a dry reload; dual wield; Gun Look with cube guns at maximum detail; RSQ Wheel cards; tooltips on every option. |
+| **Rig** | The rig's robot hand reloads every hand-reload gun in both hands and both looks, including racking the charging handle. The newest code (the shared weapon hooks, the Wheel icons, the Cannon's muzzle loading and the Spike Gun's magazine) has not been through the rig yet. |
 | **Next** | A rig pass of the newest code; whatever the owner finds in the headset. |
 
 <p align="right"><a href="#install">top &uarr;</a></p>

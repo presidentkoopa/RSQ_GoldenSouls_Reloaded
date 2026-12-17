@@ -35,7 +35,8 @@
  },
  "cannon": {
   "parts": {
-   "body": 0
+   "body": 0,
+   "ball": 1
   },
   "grip_frac": [
    0.3977272727272727,
@@ -44,7 +45,9 @@
  },
  "spikegun": {
   "parts": {
-   "body": 0
+   "body": 0,
+   "bolt": 1,
+   "mag": 2
   },
   "grip_frac": [
    0.09649122807017543,

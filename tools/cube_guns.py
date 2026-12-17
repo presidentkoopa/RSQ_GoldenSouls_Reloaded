@@ -30,8 +30,8 @@ GUNS = {
  'overunder':   dict(obj=True, sprite='ouwsa0.png', round=0.5, parts={'barrels': (38, 71, 1, 6)}, rounds={'barrels': 0.9}, grip=(21.0, 7.5), shells=True),
  'autoshotgun': dict(obj=True, paint=True, sprite='ashwa0.png', round=0.55, parts={'mag': (25, 30, 5, 10), 'bolt': (27, 30, 2, 3)}, rounds={'mag': 0.6}, grip=(21.5, 6.5),
                      paint_px=[((25, 30, 5, 10), (54, 54, 60)), ((25, 30, 10, 10), (34, 34, 38))]),
- 'cannon':      dict(sprite='cnwda0.png', round=1.0, parts={}, grip=(17.5, 12.5)),
- 'spikegun':    dict(sprite='nagwa0.png', round=0.55, parts={}, grip=(5.5, 9.0)),
+ 'cannon':      dict(sprite='cnwda0.png', round=1.0, parts={}, grip=(17.5, 12.5), ball=True),	# a bore at the muzzle and the ball loaded in it
+ 'spikegun':    dict(sprite='nagwa0.png', round=0.55, parts={'mag': (26, 33, 9, 11), 'bolt': (18, 22, 0, 0)}, rounds={'mag': 0.5}, grip=(5.5, 9.0)),	# the spike strip under it; the bump on top racks
  'railbow':     dict(sprite='rbgwa0.png', round=0.55, parts={}, grip=(12.5, 8.0), scope=True),
 }
 
@@ -72,6 +72,13 @@ def sprite_model(key, g):
             m.part = part
             m.cyl((bx - 0.5) * K, (bx + 3.5) * K, cy * K, cz * K, 0.75 * K, (190, 40, 36), size=0.25, edge=0.25)
             m.cyl((bx - 0.5) * K, (bx + 0.5) * K, cy * K, cz * K, 0.8 * K, (214, 168, 70), size=0.25, edge=0.25)
+    if g.get('ball'):		# the Cannon (owner's charter: it loads by hand): a bore cut into the muzzle, the ball in it
+        # the ball 7 cm across on an 80 cm cannon 44 pixels long: 1.9 pixels; the bore on the barrel's middle row
+        bx = float(w); bz = (h - 6.5) * K; r = 1.9 * K
+        m.part = 'body'
+        m.cyl((bx - 4.0) * K, (bx + 0.5) * K, 0.0, bz, r + 0.3 * K, (20, 20, 20), size=0.25, edge=0.25, carve=True)
+        m.part = 'ball'
+        m.ball((bx - 2.6) * K, 0.0, bz, r, (44, 44, 44), size=0.25, edge=0.25)		# CBAMA0's middle grey
     if g.get('scope'):		# a scope on the rail, and its glass (the picture shows here while the scope is on)
         m.part = 'scope'
         m.cyl(17.0 * K, 27.0 * K, 0.0, (h + 1.5) * K, 1.2 * K, (44, 46, 52), size=0.25, edge=0.25)
@@ -128,7 +135,10 @@ def write(key, m):
 
 def main():
     os.makedirs(OUT, exist_ok=True); info = {}
+    only = [k for k in os.environ.get('ONLY', '').split(',') if k]		# ONLY=cannon,spikegun: remake just these
+    if only: info = json.load(open(os.path.join(OUT, 'cube_parts.json')))
     for key, g in GUNS.items():
+        if only and key not in only: continue
         if g.get('obj'):	# a real-world gun (owner): our model's shape, Golden Souls' sprite colours for it
             src = os.path.join(SPR, g['sprite'])
             if g.get('paint'):		# the model's texture is one colour all over: colour from the sprite, shaded by the texture
@@ -142,6 +152,8 @@ def main():
         pts = np.array([c for f in m.faces() for c in f[1]]); lo, hi = pts.min(0), pts.max(0)
         gx, gy, gz = m.gs_px(*g['grip'])
         info[key] = dict(parts=t, grip_frac=((gx - lo[0]) / (hi[0] - lo[0]), (gz - lo[2]) / (hi[0] - lo[0])))
+    if only and 'revolver' not in only:
+        json.dump(info, open(os.path.join(OUT, 'cube_parts.json'), 'w'), indent=1); return
     # the Revolver is a real-world gun with no Golden Souls sprite: our model's shape in the colours of the revolver study
     study = revolver_model()
     cols = [tuple(int(c) for c in v[0]) for v in list(study.full.values()) + [w for sub in study.fine.values() for w in sub.values()]]
