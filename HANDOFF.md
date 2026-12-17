@@ -1,5 +1,13 @@
 # HANDOFF (2026-12-17)
 
+## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
+- Today's code is built and audited but NOT loaded in the engine: Cannon muzzle loading (kind 'muzzle'), Spike Gun
+  magazine (top-mounted, rail (0, 0, -1)), gun.zs AltHas/AltSpend, and Agent C's hooks and Wheel icons from before. Load
+  check, then `python3 tools/build.py --pk3`, deliver.
+- Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
+  for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
+- The rig robot does not know muzzle loading or a magazine going in downward. Teach it first.
+
 Every gun now loads by hand (owner's charter, 2026-12-17: every gun animated, every VR mechanic, the parent's sounds and
 damage). Cannon: a muzzle loader, cap 1 (tools/make_cannonball.py adds a 7 cm ball to the mesh, meshes/cannon/cannon_rig.md3;
 the cube Cannon has a bore cut and the ball in it, tools/cube_guns.py ball=True); the ball shows in the bore while loaded
