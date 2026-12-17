@@ -296,7 +296,7 @@ def build_lumps():
           'user int   rsr_rig_pouch = 1;				// with RSQ Tactical Rig: ammunition only from the rig\'s pouch',
           'user float rsqgs_pouchdrop = 0.35;			// hip pouch: metres below the eyes',
           'user int   rsr_shell_credit = 4;			// Shells Per Insert',
-          'user bool  rsqgs_slide_auto = true;		// Auto Slide Release: a fresh magazine makes the gun ready',
+          'user bool  rsqgs_slide_auto = false;		// Auto Slide Release (series standard: off, the hand pulls the handle, slide or bolt after the gun ran dry)',
           'user bool  rsqgs_manual = false;			// (no hand-worked bolt or pump in this set)',
           'user bool  rsqgs_nonstandard = false;		// (no non-standard reload in this set)',
           'nosave bool  sv_rsq_true_bullets = true;	// hitscans fly as real rounds (rounds.zs)',
@@ -369,7 +369,7 @@ def build_lumps():
          + '\tStaticText " "\n\tStaticText "Guns", 1\n'
          + ''.join(row('Lets you hold %s %s in each hand.' % ('an' if G[k]['dual'][0] in 'AO' else 'a', G[k]['dual']), 'Option "%s", "%s", "OnOff"' % (G[k]['dual'], dual_cvar(k))) for k in ORDER) + '}',
          '// Test and Debug takes no Class (the series: no tooltip panel there); the tips are kept for the README\'s table.',
-         'OptionMenu "RSQGS_Debug"\n{\n\tTitle "TEST AND DEBUG"\n\tStaticText "Reloading", 1\n'
+         'OptionMenu "RSQGS_Debug"\n{\n\tClass "RSQGS_TipMenu"\n\tTitle "TEST AND DEBUG"\n\tStaticText "Reloading", 1\n'
          + row('How far below where you look a gun must point for Point Down, Shoot to reload instead of fire, in degrees.', 'Slider "Point Down Angle", "rsq_offscreen_deg", 40, 85, 1, 0')
          + row('How far below your eyes the low magazine spot sits, in meters.', 'Slider "Hip Pouch Depth", "rsqgs_pouchdrop", 0.15, 0.80, 0.05, 2')
          + '\tStaticText " "\n\tStaticText "Bullets", 1\n'

@@ -52,3 +52,7 @@ Gun loaded and chambered, never saw its trigger press: the rig's slow software G
 Test case (owner, 2026-12-16: "pick one and go totally nuts"): the cube AK47 at 0.5 mm cubes (q=0.0005 in tools/cube_guns.py;
 meshcube._dense fills and joins in arrays): 12.1 million quarter cubes, 179426 faces, Golden Souls' 78 colours. Robot
 (robot_gs_aknuts, --window 2500: the software GL crawls with it) reloads it by hand in both hands. Owner: "looks sick".
+
+Actions and menus (2026-12-17): Auto Slide Release is off by default (series standard): after a dry reload the off hand pulls
+the charging handle, slide or bolt; the rig robot racks every such gun in both hands and it chambers and fires. The Test and
+Debug page now shows its tooltips (it lacked the tooltip menu class).
