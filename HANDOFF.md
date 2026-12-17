@@ -16,8 +16,9 @@ Rig runs never load RSQ Controls (owner, 2026-12-16): its first-start questions 
 
 Licences still open: the coach gun (Pippa) and the AK47 model carry none in their files (meshes/SOURCES.txt).
 
-Cube guns (Gun Look, below), faces a gun: AK 6767, Over and Under 4639, Auto Shotgun 4351, Cannon 6717, Spike Gun 7187, RailBow 5077,
-Revolver 14803 (heavy for Quest; its forge study has many quarter cubes).
+Cube guns at maximum detail (owner, 2026-12-16: no face budget): 4 Scale2x passes (16 quarter cubes a sprite pixel), every
+colour kept. Faces: AK 86307, Spike Gun 76768, Cannon 62908, RailBow 55746, Auto Shotgun 54722, Over and Under 52163,
+Revolver 17531 (its forge study, every colour).
 
 Batched rig test (2026-12-16, two launches: vr_control_scheme 0 and 10, RSQ Grenade, no RSQ Controls, god mode;
 logs /tmp/gsrun/runs/gs_batch_right.log, gs_batch_left.log): with rsr_reload 0 the Reload button reloads each
@@ -37,3 +38,6 @@ Gun Look (2026-12-16, owner: cube models as an option, in the menu): the cube pk
 (tools/lib/lookmerge.py, gun.zs CheckLook, rsqgs_look). Rig robot, both hands, both looks (robot_gs_cube, robot_gs_orig):
 Revolver 0 -> 6, Over and Under 0 -> 2, AK47 0 -> 30, Auto Shotgun 0 -> 8 by hand, drawn with RZ sprites in Cube and RG in
 Original. A changed look waits for an empty off hand and a gun not firing.
+Maximum-detail cube guns on the rig (robot_gs_cubemax, robot_gs_auto): Revolver, Over and Under, AK47, Auto Shotgun empty to
+full by hand in both hands in the cube look. The robot now waits for its hand to arrive after each move: with these meshes
+the rig's software renderer runs several tics a frame and a fixed wait read the hand before it had moved.

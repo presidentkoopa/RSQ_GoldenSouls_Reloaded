@@ -18,7 +18,9 @@ import forge, forge_sprite, md3io
 forge.NOISE = 0.0		# no per-cube colour noise: flat faces of one colour join, so far fewer faces and colours
 SPR = os.environ.get('GS1_SPRITES', '/mnt/user-data/uploads/GOLDENSOULS/00_SMD2_A1_GoldenSouls1_Full_1.4/sprites')
 OUT = os.path.join(REPO, 'meshes', 'cube')
-COLOURS = 40
+COLOURS = None		# every colour of the sprite: maximum detail (owner, 2026-12-16)
+TIMES = 4		# Scale2x passes: each sprite pixel is 16 quarter cubes across (4 main cubes)
+K = 2 ** (TIMES - 2)	# main cubes per sprite pixel
 
 GUNS = {
  'ak47':        dict(sprite='ak4ia0.png', round=0.55, parts={'mag': (26, 35, 6, 15), 'bolt': (31, 34, 2, 3)}, rounds={'mag': 0.5}, grip=(20.5, 9.0)),
@@ -47,20 +49,20 @@ def sprite_model(key, g):
                 if im.getpixel((x, y))[3] >= 128: mask.putpixel((x, y), c)
     tmp = '/tmp/cube_%s' % key; im.save(tmp + '.png'); mask.save(tmp + '_mask.png')
     rnd = dict(g.get('rounds', {})); rnd['body'] = g['round']
-    m = forge_sprite.model(tmp + '.png', 'gs1_' + key, round=rnd, times=2, colours=COLOURS, dither=True, part_mask=tmp + '_mask.png', parts=cols)
-    # sprite pixel -> model units: x = px, z = h - py (one sprite pixel is one main cube)
-    m.gs_px = lambda px, py, h=h: (px, 0.0, h - py)
+    m = forge_sprite.model(tmp + '.png', 'gs1_' + key, round=rnd, times=TIMES, colours=COLOURS, dither=False, part_mask=tmp + '_mask.png', parts=cols)
+    # sprite pixel -> model units: x = px, z = h - py, K main cubes a sprite pixel
+    m.gs_px = lambda px, py, h=h: (px * K, 0.0, (h - py) * K)
     if g.get('shells'):		# two shells at the breech (loaded) and one to hold: red hull, brass head
         bx = g['parts']['barrels'][0]; y0, y1 = g['parts']['barrels'][2:]
         for part, (cy, cz) in (('shells', (0.0, h - (y0 + 1.5))), ('shells', (0.0, h - (y1 - 1.0))), ('shell', (6.0, h - 3.0))):
             m.part = part
-            m.cyl(bx - 0.5, bx + 3.5, cy, cz, 0.75, (190, 40, 36), size=0.25, edge=0.25)
-            m.cyl(bx - 0.5, bx + 0.5, cy, cz, 0.8, (214, 168, 70), size=0.25, edge=0.25)
+            m.cyl((bx - 0.5) * K, (bx + 3.5) * K, cy * K, cz * K, 0.75 * K, (190, 40, 36), size=0.25, edge=0.25)
+            m.cyl((bx - 0.5) * K, (bx + 0.5) * K, cy * K, cz * K, 0.8 * K, (214, 168, 70), size=0.25, edge=0.25)
     if g.get('scope'):		# a scope on the rail, and its glass (the picture shows here while the scope is on)
         m.part = 'scope'
-        m.cyl(17.0, 27.0, 0.0, h - (-1.5), 1.2, (44, 46, 52), size=0.25, edge=0.25)
+        m.cyl(17.0 * K, 27.0 * K, 0.0, (h + 1.5) * K, 1.2 * K, (44, 46, 52), size=0.25, edge=0.25)
         m.part = 'glass'
-        m.cyl(16.75, 17.0, 0.0, h - (-1.5), 1.0, (120, 200, 255), size=0.25, edge=0.25)
+        m.cyl(16.75 * K, 17.0 * K, 0.0, (h + 1.5) * K, 1.0 * K, (120, 200, 255), size=0.25, edge=0.25)
     return m
 
 def revolver_model():
@@ -69,11 +71,7 @@ def revolver_model():
     for cell in list(m.full): m.full[cell][2] = merge_revolver(m.full[cell][2])
     for sub in m.fine.values():
         for v in sub.values(): v[2] = merge_revolver(v[2])
-    # its shading gives almost every cube its own colour: cut to 32, then join full one-colour blocks into whole cubes
-    allv = list(m.full.values()) + [v for sub in m.fine.values() for v in sub.values()]
-    strip = Image.new('RGB', (len(allv), 1)); strip.putdata([tuple(int(c) for c in v[0]) for v in allv])
-    q = strip.quantize(colors=32, method=Image.Quantize.MEDIANCUT).convert('RGB').getdata()
-    for v, c in zip(allv, q): v[0] = c
+    # every colour kept (maximum detail); full one-colour blocks still join into whole cubes
     forge_sprite.join_blocks(m)
     return m
 
