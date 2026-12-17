@@ -19,7 +19,7 @@ from guns import G, ORDER, MESH
 CUBE = '--look' in sys.argv and sys.argv[sys.argv.index('--look') + 1] == 'cube'
 if CUBE:
     MESH = guns.MESH = guns.cube_mesh(); guns.SKIN = {'railbow': {MESH['railbow']['parts']['glass'][0]: 'RSQGSSCP'}}; guns.BODY_SKIN = {}
-VERSION = '0.1'
+VERSION = '0.2'
 CUBE_PRE = 'RZ'		# cube-look sprite names: RZ + the gun's two letters (no Golden Souls or SDMLITE sprite starts RZ)
 OUT = os.path.join(REPO, 'out', 'tree_cube' if CUBE else 'tree'); SRC = os.path.join(REPO, 'src')
 HUB = os.environ.get('RSQ_UBQ', '/home/claude/rsq_ubqseries')
