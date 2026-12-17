@@ -16,8 +16,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'lib'))
 import mesh, guns, holds, looks, pickups
 from guns import G, ORDER, MESH
+CUBE = '--look' in sys.argv and sys.argv[sys.argv.index('--look') + 1] == 'cube'
+if CUBE:
+    MESH = guns.MESH = guns.cube_mesh(); guns.SKIN = {'railbow': {MESH['railbow']['parts']['glass'][0]: 'RSQGSSCP'}}; guns.BODY_SKIN = {}
 VERSION = '0.1'
-OUT = os.path.join(REPO, 'out', 'tree'); SRC = os.path.join(REPO, 'src')
+OUT = os.path.join(REPO, 'out', 'tree_cube' if CUBE else 'tree'); SRC = os.path.join(REPO, 'src')
 HUB = os.environ.get('RSQ_UBQ', '/home/claude/rsq_ubqseries')
 RSFX = os.environ.get('RSFX', '/home/claude/rs_combatfx')
 PARENT = os.environ.get('GS1_PARENT', '/mnt/user-data/uploads/GOLDENSOULS/00_SMD2_A1_GoldenSouls1_Full_1.4')
@@ -59,7 +62,8 @@ def build_meshes():
             if sk == 'RSQGSSCP': continue		# the scope's camera texture (ANIMDEFS.rsqgs)
             src = os.path.join(os.path.dirname(MESH[key]['src']), sk)
             if not os.path.isfile(src): raise SystemExit('%s: no texture %s' % (key, src))
-            looks.retexture(key, sk, src, os.path.join(d, sk))
+            if CUBE: shutil.copyfile(src, os.path.join(d, sk))
+            else: looks.retexture(key, sk, src, os.path.join(d, sk))
         lo, hi = mesh.box([s for l in P.values() for s in l])
         note('mesh %-11s %5.1f x %4.1f x %4.1f cm  parts %s' % (key, hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], ' '.join(sorted(P))))
     return ALL
@@ -91,11 +95,11 @@ def measure(key, P):
         C = pts('cylinder'); lo, hi = C.min(0), C.max(0); c = (lo + hi) / 2
         R.update(port=np.array([lo[0], c[1], c[2]]), grab=c)
     if g['kind'] == 'break':
-        Bz = np.concatenate([s['xyz'] for s in P['barrels'] if s['name'].startswith('Bar')]); lo, hi = Bz.min(0), Bz.max(0)
+        Bz = np.concatenate([s['xyz'] for s in P['barrels'] if s['name'].startswith('Bar')] or [s['xyz'] for s in P['barrels']]); lo, hi = Bz.min(0), Bz.max(0)
         zc = (lo[2] + hi[2]) / 2
         R.update(port=np.array([lo[0], 0.0, zc]), grab=np.array([lo[0] + 20.0, 0.0, zc]), hinge=np.array([lo[0] + 6.0, 0.0, lo[2] - 1.0]))
     if key == 'railbow':
-        sc = np.concatenate([s['xyz'] for s in P['body'] if s['index'] == 3]); lo, hi = sc.min(0), sc.max(0)
+        sc = np.concatenate([s['xyz'] for s in P['body'] if s['index'] == MESH[key].get('scope_surface', 3)]); lo, hi = sc.min(0), sc.max(0)
         R['scope'] = np.array([hi[0] + 1.0, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2])
     return R
 
@@ -461,7 +465,7 @@ def main():
     bad = audit()
     if bad: raise SystemExit('build: %d audit failure(s); no pk3' % bad)
     if '--pk3' in sys.argv:
-        dst = os.path.join(REPO, 'pk3', 'RSQ_GoldenSouls_Reloaded_%s.pk3' % VERSION); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        dst = os.path.join(REPO, 'pk3', ('RSQ_GoldenSouls_Reloaded_Cube_%s.pk3' if CUBE else 'RSQ_GoldenSouls_Reloaded_%s.pk3') % VERSION); os.makedirs(os.path.dirname(dst), exist_ok=True)
         with zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED) as z:
             for dp, dn, fn in sorted(os.walk(OUT)):
                 for f in sorted(fn):

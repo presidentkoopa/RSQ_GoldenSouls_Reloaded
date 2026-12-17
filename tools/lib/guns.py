@@ -106,3 +106,24 @@ SOUNDS = {
  'rsqgs/kick': 'melee/unsorted/SWING1.ogg',
  'rsqgs/kickhit': 'melee/unsorted/PUNCH.ogg',
 }
+
+
+# ---- the cube look (tools/cube_guns.py, build.py --look cube): the same guns, cube models made from Golden Souls' own
+# pickup sprites (the Revolver: the cube study forge/gs1_revolver.py). Same lengths; grips from the sprite pixel where the
+# hand holds each gun; parts by surface from meshes/cube/cube_parts.json.
+def cube_mesh():
+    import json
+    info = json.load(open(M + 'cube/cube_parts.json'))
+    out = {}
+    for key, spec in MESH.items():
+        i = info[key]; t = i['parts']; L = spec['length_cm']
+        c = dict(src=M + 'cube/%s.md3' % key, length_cm=L)
+        if 'grip_frac' in i: c['grip'] = (i['grip_frac'][0] * L, 0, i['grip_frac'][1] * L)
+        else: c['grip'] = spec['grip']
+        names = {'ak47': ('mag', 'bolt'), 'autoshotgun': ('mag', 'bolt'), 'overunder': ('barrels', 'shell', 'shells'),
+                 'revolver': ('cylinder', 'rounds'), 'railbow': ('glass',)}.get(key, ())
+        c['parts'] = {n: [t[n]] for n in names}
+        if key == 'railbow': c['scope_surface'] = t['scope']
+        out[key] = c
+    return out
+SKIN_CUBE = {'railbow': {None: None}}		# every cube surface names its own palette; the RailBow's glass wears the scope camera (set in build.py)
